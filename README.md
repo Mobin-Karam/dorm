@@ -1,20 +1,22 @@
 # مدیریت حضور و غیاب خوابگاه
 
-This is a standalone Persian RTL attendance app. It uses browser local storage and does not require a server, database, package install, or build step.
+A standalone Persian RTL attendance app. It has no server, database, package install, or build step. Attendance data stays in the browser's local storage on that device; it is not synced between people or devices.
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. In Vercel, select **Add New → Project** and import that repository.
-3. Keep the framework preset as **Other**. Leave the build command and install command empty, and set the output directory to `.`.
-4. Deploy. Vercel serves `index.html` from the project root at `/`.
+1. Push this folder to a Git repository.
+2. In Vercel, import the repository as a new project.
+3. Use the **Other** framework preset, leave the build and install commands empty, and set the output directory to `.`.
+4. Deploy. Vercel serves the root `index.html` at `/`.
 
-For a redeploy, push changes to the connected branch or use **Redeploy** in the Vercel project.
+The PWA service worker and installation features require HTTPS; Vercel provides HTTPS for deployed projects. After the first visit, the app shell and local font are cached for offline use. Attendance edits remain in browser local storage, and the app asks the browser to keep that storage persistent when supported. Use **تنظیمات → دریافت فایل JSON** for backups and **بازیابی از JSON** to restore them. Browser storage can still be cleared by the user or device.
 
-## Data storage
+## Install and share
 
-Attendance, dormitory, and student changes are stored in the current browser on the current device. They are not synchronized between users or devices. Use **تنظیمات → دریافت فایل JSON** to save a backup and **بازیابی از JSON** to restore it. Clearing browser data can remove the locally stored records.
+On supported browsers, use **نصب برنامه** when it appears or the browser's install option. On iPhone/iPad, use Safari's **Add to Home Screen** action.
+
+The final list supports the device share sheet, Telegram, WhatsApp, Eitaa, and copy/download. Bale and Instagram do not provide a dependable web action for sending arbitrary text, so their options copy the selected list and open the app for pasting. SMS and email options are also available.
 
 ## Local preview
 
-Open `index.html` in a browser, or serve this folder with any static file server. No dependencies or build step are required.
+Open `index.html` in a browser. Service-worker caching and installation work when served over HTTPS or localhost; direct `file://` opening still runs the page but does not enable those browser features.
