@@ -1,6 +1,6 @@
 # مدیریت حضور و غیاب خوابگاه
 
-A standalone Persian RTL attendance app. It has no server, database, package install, or build step. Attendance data stays in the browser's local storage on that device; it is not synced between people or devices.
+A standalone Persian RTL attendance app. It has no server, database, package install, or build step. `index.html` holds the markup, `styles.css` the interface styles, and `app.js` the app behavior. Attendance data stays in the browser's local storage on that device; it is not synced between people or devices.
 
 ## Deploy to Vercel
 
@@ -22,6 +22,14 @@ The final list supports the device share sheet, Telegram, WhatsApp, Eitaa, and c
 Open **مدیریت → آماده‌سازی فرم چاپی**. The default sheet follows the two-page sample: six dorms on the first page and three on the second, with numbered names and seven blank marking boxes. Choose the dorms and whether to include all, selected, or unselected students. Optional controls add a title, date, responsible person, count, or note for another purpose. Select **پیش‌نمایش و چاپ**, then print or choose **Save as PDF** in the browser. Browser edits to the student list appear in the next printout.
 
 The print setup also offers a **غذاخوری** sheet for 7 or 14 days. Each day has separate **نهار** and **شام** boxes for every student. Dining sheets use landscape pages with one continuous list. The **یک ستون پیوسته** layout shows only a running number beside each name, in dorm and student order; **دو ستون خوابگاه** remains available for attendance and selection sheets. The attendance sheet keeps the two-column sample layout by default.
+
+Attendance, selection, and custom sheets can use 1–28 marking columns with an optional heading for each. Add an optional wide column (for example **فرد / زوج**) with a heading and repeatable cell text, plus free text above the table. Large column sets continue on separate landscape pages so names and marking boxes remain legible. The default seven blank columns preserve the sample format.
+
+When a new PWA version has finished downloading, a bottom drawer offers **به‌روزرسانی برنامه** or **بعداً**. Updating reloads the app after the new service worker activates. The home and settings screens link to the شورای طلاب مدرسه Telegram bot at `@bastakschoolcontactbot`.
+
+## School roster and study places
+
+Open **مطالعه** to see every school student in one list. Existing dorm students appear automatically. Add a student to a dorm or to **بدون خوابگاه**, edit or delete a student, and move a student between dorms without creating a duplicate. Create, rename, and delete study places, then assign each student to one. Deleting a study place clears those assignments. Study places, assignments, and students without a dorm are included in JSON backups. Students without a dorm are available in the print setup as a separate group.
 
 ## Local preview
 

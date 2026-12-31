@@ -1,7 +1,9 @@
-const CACHE_NAME = 'dorm-attendance-v1';
+const CACHE_NAME = 'dorm-attendance-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
+  '/styles.css',
+  '/app.js',
   '/manifest.webmanifest',
   '/assets/fonts/vazirmatn-variable.woff2',
   '/assets/fonts/OFL.txt',
@@ -11,7 +13,11 @@ const APP_SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
