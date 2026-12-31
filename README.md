@@ -17,6 +17,10 @@ On supported browsers, use **نصب برنامه** when it appears or the browse
 
 The final list supports the device share sheet, Telegram, WhatsApp, Eitaa, and copy/download. Bale and Instagram do not provide a dependable web action for sending arbitrary text, so their options copy the selected list and open the app for pasting. SMS and email options are also available.
 
+## Print an attendance sheet
+
+Open **مدیریت → آماده‌سازی فرم چاپی**. The default sheet follows the two-page sample: six dorms on the first page and three on the second, with numbered names and seven blank marking boxes. Choose the dorms and whether to include all, selected, or unselected students. Optional controls add a title, date, responsible person, count, or note for another purpose. Select **پیش‌نمایش و چاپ**, then print or choose **Save as PDF** in the browser. Browser edits to the student list appear in the next printout.
+
 ## Local preview
 
 Open `index.html` in a browser. Service-worker caching and installation work when served over HTTPS or localhost; direct `file://` opening still runs the page but does not enable those browser features.

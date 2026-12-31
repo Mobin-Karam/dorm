@@ -1002,7 +1002,7 @@
             { id: "4-5", name: "مبین اطهریان" },
             { id: "4-6", name: "متین چاهنورد" },
             { id: "4-7", name: "شفیقی" },
-            { id: "4-8", name: "حسام ملا زهی" },
+            { id: "4-8", name: "حسام مال زهی" },
             { id: "4-9", name: "امیر محمد یوسفی" },
             { id: "4-10", name: "محمد رضا آذرگون" },
             { id: "4-11", name: "منعم سوختگاه" },
@@ -1049,7 +1049,7 @@
           name: "خوابگاه 7",
           students: [
             { id: "7-1", name: "سمیع الحق" },
-            { id: "7-2", name: "مصیب ملا زهی" },
+            { id: "7-2", name: "مصیب مال زهی" },
             { id: "7-3", name: "عبدالکریم معینی" },
             { id: "7-4", name: "چاله حب" },
             { id: "7-5", name: "رامند" },
@@ -1121,6 +1121,24 @@
       } catch {
         state = fresh();
       }
+      let correctedNames = false;
+      for (const [studentId, previous, corrected] of [
+        ["4-8", "حسام ملا زهی", "حسام مال زهی"],
+        ["7-2", "مصیب ملا زهی", "مصیب مال زهی"],
+      ]) {
+        const student = state.dorms
+          .flatMap((d) => d.students)
+          .find((s) => s.id === studentId);
+        if (student?.name === previous) {
+          student.name = corrected;
+          correctedNames = true;
+        }
+      }
+      if (correctedNames) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch {}
+      }
       let prefs = {};
       try {
         prefs = JSON.parse(localStorage.getItem(SETTINGS)) || {};
@@ -1133,7 +1151,8 @@
         outputType = "attendance",
         undo = null,
         toastTimer,
-        printScope = "all";
+        printScope = "all",
+        printOnlyDorm = null;
       const dorm = () => state.dorms.find((d) => d.id === active);
       const all = () =>
         state.dorms.flatMap((d) =>
@@ -1254,10 +1273,10 @@
           const checked = state.dorms
             .map(
               (d) =>
-                `<label class="print-dorm-choice"><input type="checkbox" name="printDorm" value="${safe(d.id)}" ${active === null || printScope !== "dorm" || d.id === active ? "checked" : ""}><span>${safe(d.name)}</span></label>`,
+                `<label class="print-dorm-choice"><input type="checkbox" name="printDorm" value="${safe(d.id)}" ${!printOnlyDorm || d.id === printOnlyDorm ? "checked" : ""}><span>${safe(d.name)}</span></label>`,
             )
             .join("");
-          out = `<div class="heading"><div><h1>آماده‌سازی فایل چاپی</h1><p>چیدمان دو ستونی مانند نمونه، با متن دلخواه شما.</p></div>${button("بازگشت", "home", "small")}</div><div class="panel print-config"><div class="print-fields"><label>کاربرد فرم<select id="printPurpose" class="search"><option value="attendance" ${outputType === "attendance" ? "selected" : ""}>حضور و غیاب</option><option value="selection" ${outputType === "selection" ? "selected" : ""}>فهرست انتخاب</option><option value="custom">سفارشی</option></select></label><label>عنوان روی برگه<input id="printTitle" class="search" value="${outputType === "attendance" ? "لیست حضور و غیاب خوابگاه" : "فهرست انتخاب دانش‌آموزان"}" maxlength="100"></label><label>نام‌های داخل فرم<select id="printScope" class="search"><option value="all" ${printScope === "all" ? "selected" : ""}>همه دانش‌آموزان</option><option value="selected" ${printScope === "selected" ? "selected" : ""}>فقط انتخاب‌شده‌ها</option><option value="unselected" ${printScope === "unselected" ? "selected" : ""}>فقط انتخاب‌نشده‌ها</option></select></label><label>تاریخ یا نوبت<input id="printDate" class="search" placeholder="مثلاً ۱۴۰۵/۱۰/۱۰"></label><label>نام مسئول<input id="printOwner" class="search" placeholder="اختیاری"></label><label>یادداشت کوتاه<input id="printNote" class="search" placeholder="اختیاری" maxlength="160"></label></div><fieldset class="print-dorms"><legend>خوابگاه‌های داخل فایل</legend><div class="print-dorm-list">${checked}</div><div class="toolbar">${button("انتخاب همه", "selectPrintDorms", "small")}${button("لغو همه", "clearPrintDorms", "small")}</div></fieldset><fieldset class="print-options"><legend>متن‌های قابل نمایش</legend><label><input id="printShowTitle" type="checkbox" checked> عنوان فرم</label><label><input id="printShowDate" type="checkbox" checked> تاریخ یا نوبت</label><label><input id="printShowOwner" type="checkbox" checked> نام مسئول</label><label><input id="printShowCount" type="checkbox"> تعداد دانش‌آموزان</label><label><input id="printShowNote" type="checkbox" checked> یادداشت</label></fieldset><p class="print-note">هفت خانه خالی برای علامت‌گذاری کنار هر نام چاپ می‌شود. در پنجره چاپ، می‌توانید «ذخیره به‌صورت PDF» را انتخاب کنید.</p>${button("پیش‌نمایش و چاپ", "generatePrint", "primary")}</div>`;
+          out = `<div class="heading"><div><h1>آماده‌سازی فایل چاپی</h1><p>چیدمان دو ستونی مانند نمونه، با متن دلخواه شما.</p></div>${button("بازگشت", "home", "small")}</div><div class="panel print-config"><div class="print-fields"><label>کاربرد فرم<select id="printPurpose" class="search"><option value="attendance" ${outputType === "attendance" ? "selected" : ""}>حضور و غیاب</option><option value="selection" ${outputType === "selection" ? "selected" : ""}>فهرست انتخاب</option><option value="custom">سفارشی</option></select></label><label>عنوان روی برگه<input id="printTitle" class="search" value="${outputType === "attendance" ? "لیست حضور و غیاب خوابگاه" : "فهرست انتخاب دانش‌آموزان"}" maxlength="100"></label><label>نام‌های داخل فرم<select id="printScope" class="search"><option value="all" ${printScope === "all" ? "selected" : ""}>همه دانش‌آموزان</option><option value="selected" ${printScope === "selected" ? "selected" : ""}>فقط انتخاب‌شده‌ها</option><option value="unselected" ${printScope === "unselected" ? "selected" : ""}>فقط انتخاب‌نشده‌ها</option></select></label><label>تاریخ یا نوبت<input id="printDate" class="search" placeholder="مثلاً ۱۴۰۵/۱۰/۱۰"></label><label>نام مسئول<input id="printOwner" class="search" placeholder="اختیاری"></label><label>یادداشت کوتاه<input id="printNote" class="search" placeholder="اختیاری" maxlength="160"></label></div><fieldset class="print-dorms"><legend>خوابگاه‌های داخل فایل</legend><div class="print-dorm-list">${checked}</div><div class="toolbar">${button("انتخاب همه", "selectPrintDorms", "small")}${button("لغو همه", "clearPrintDorms", "small")}</div></fieldset><fieldset class="print-options"><legend>متن‌های قابل نمایش</legend><label><input id="printShowTitle" type="checkbox"> عنوان فرم</label><label><input id="printShowDate" type="checkbox"> تاریخ یا نوبت</label><label><input id="printShowOwner" type="checkbox"> نام مسئول</label><label><input id="printShowCount" type="checkbox"> تعداد دانش‌آموزان</label><label><input id="printShowNote" type="checkbox" checked> یادداشت</label></fieldset><p class="print-note">هفت خانه خالی برای علامت‌گذاری کنار هر نام چاپ می‌شود. در پنجره چاپ، می‌توانید «ذخیره به‌صورت PDF» را انتخاب کنید.</p>${button("پیش‌نمایش و چاپ", "generatePrint", "primary")}</div>`;
         } else if (page === "settings") {
           out = `<div class="heading"><div><h1>تنظیمات و پشتیبان</h1><p>مدیریت اطلاعات و ظاهر برنامه</p></div>${button("بازگشت", "home", "small")}</div><div class="panel"><strong>پشتیبان‌گیری</strong><p class="muted">برای انتقال اطلاعات به گوشی یا مرورگر دیگر، فایل پشتیبان بگیرید.</p><div class="toolbar">${button("دریافت فایل JSON", "backup", "primary")}${button("بازیابی از JSON", "import")}</div></div><div class="panel"><strong>شروع نوبت جدید</strong><p class="muted">انتخاب‌ها و تأییدها پاک می‌شوند اما اسامی دانش‌آموزان باقی می‌مانند.</p>${button("شروع انتخاب جدید", "reset", "danger")}</div><div class="panel"><strong>نمایش</strong><p class="muted">حالت روشن یا تیره</p>${button("تغییر حالت نمایش", "theme")}</div><div class="panel"><strong>چاپ فرم حضور و غیاب</strong><p class="muted">مانند فایل نمونه: دو ستون خوابگاه، شماره و نام دانش‌آموز و هفت خانه خالی.</p><div class="toolbar">${button("آماده‌سازی فرم چاپی", "printAll", "primary")}</div></div><div class="panel"><strong>درباره داده‌ها</strong><p class="muted">اطلاعات فقط در همین مرورگر ذخیره می‌شوند. برای جلوگیری از حذف اتفاقی اطلاعات، مرتب پشتیبان بگیرید.</p></div>`;
         }
@@ -1419,7 +1438,7 @@
       }
       function printSheet(mode) {
         printScope = mode === "selected" ? "selected" : "all";
-        if (mode === "dorm") printScope = "all";
+        printOnlyDorm = mode === "dorm" ? active : null;
         page = "print";
         if (mode !== "dorm") active = null;
         render();
@@ -1473,22 +1492,25 @@
         ]
           .filter(Boolean)
           .join("");
-        const groups = dorms.map((d, index) => {
+        const groups = dorms.map((d) => {
           const rows = Math.max(12, d.students.length);
-          return `<section class="dorm ${index % 2 ? "gray" : "blue"}"><table><thead><tr><th class="dormtitle" colspan="9">${esc(d.name)}</th></tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><td class="num">${i + 1}</td><td class="person">${d.students[i] ? esc(d.students[i].name) : "&nbsp;"}</td>${'<td class="tick"></td>'.repeat(7)}</tr>`).join("")}</tbody></table></section>`;
+          return `<section class="dorm"><table><colgroup><col style="width:7%"><col style="width:38%">${'<col style="width:7.85%">'.repeat(7)}</colgroup><thead><tr><th class="dormtitle" colspan="9">${esc(d.name)}</th></tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><td class="num">${i + 1}</td><td class="person">${d.students[i] ? esc(d.students[i].name) : "&nbsp;"}</td>${'<td class="tick"></td>'.repeat(7)}</tr>`).join("")}</tbody></table></section>`;
         });
         const pages = [];
         for (let i = 0; i < groups.length; i += 6) {
           const block = groups.slice(i, i + 6);
+          const rightCount = Math.ceil(block.length / 2);
+          const right = block.slice(0, rightCount).map((group) => group.replace('class="dorm"', 'class="dorm gray"')).join("");
+          const left = block.slice(rightCount).map((group) => group.replace('class="dorm"', 'class="dorm blue"')).join("");
           pages.push(
-            `<div class="sheet"><div class="sheethead">${show("printShowTitle") && title ? `<h1>${esc(title)}</h1>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}</div><div class="sheetcolumns"><div class="column">${block.slice(0, 3).join("")}</div><div class="column">${block.slice(3, 6).join("")}</div></div>${show("printShowNote") && note ? `<p class="note">${esc(note)}</p>` : ""}</div>`,
+            `<div class="sheet ${!show("printShowTitle") && !meta && !note ? "reference" : ""}"><div class="sheethead">${show("printShowTitle") && title ? `<h1>${esc(title)}</h1>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}</div><div class="sheetcolumns"><div class="column">${right}</div><div class="column">${left}</div></div>${show("printShowNote") && note ? `<p class="note">${esc(note)}</p>` : ""}</div>`,
           );
         }
         const fontUrl = new URL(
           "assets/fonts/vazirmatn-variable.woff2",
           location.href,
         ).href;
-        const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${esc(title || "فرم خوابگاه")}</title><style>@font-face{font-family:Vazirmatn;src:url("${fontUrl}") format("woff2")}@page{size:letter portrait;margin:9mm}*{box-sizing:border-box}body{margin:0;color:#111;font:10px Vazirmatn,Tahoma,Arial,sans-serif}.sheet{break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheethead{min-height:8mm}h1{text-align:center;font-size:13px;margin:0 0 2mm}.meta{display:flex;justify-content:space-between;gap:4mm;font-size:9px;margin-bottom:2mm}.sheetcolumns{display:grid;grid-template-columns:1fr 1fr;gap:0;direction:rtl;align-items:start}.column{min-width:0}.dorm{break-inside:avoid;page-break-inside:avoid}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:10px;line-height:1.25}th,td{border:1px solid #222;text-align:center;padding:0 2px;height:5mm}.dormtitle{height:6mm;font-weight:700;font-size:11px}.blue .dormtitle{background:#95b3df}.gray .dormtitle{background:#b5b1b1}.num{width:7%;font-weight:700}.person{width:38%;font-weight:600;overflow-wrap:anywhere}.tick{width:7.85%}.note{font-size:9px;margin:3mm 0 0;white-space:pre-wrap}@media screen{body{background:#e5e7eb;padding:18px}.sheet{width:216mm;min-height:279mm;margin:0 auto 18px;padding:9mm;background:white;box-shadow:0 4px 18px #0002}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{padding:0}}</style></head><body>${pages.join("")}</body></html>`;
+        const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${esc(title || "فرم خوابگاه")}</title><style>@font-face{font-family:Vazirmatn;src:url("${fontUrl}") format("woff2")}@page{size:letter portrait;margin:9mm}*{box-sizing:border-box}body{margin:0;color:#111;font:10px Vazirmatn,Tahoma,Arial,sans-serif}.sheet{break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheethead{min-height:9mm}.reference:nth-child(2) .sheethead{min-height:31mm}h1{text-align:center;font-size:13px;margin:0 0 2mm}.meta{display:flex;justify-content:space-between;gap:4mm;font-size:9px;margin-bottom:2mm}.sheetcolumns{display:grid;grid-template-columns:1fr 1fr;gap:0;direction:rtl;align-items:start}.column{min-width:0}.dorm{break-inside:avoid;page-break-inside:avoid}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.25}th,td{border:1px solid #222;text-align:center;padding:0 2px;height:5.7mm}.dormtitle{height:6mm;font-weight:700;font-size:11px}.blue .dormtitle{background:#95b3df}.gray .dormtitle{background:#b5b1b1}.num{width:7%;font-weight:700}.person{width:38%;font-weight:600;overflow-wrap:anywhere}.tick{width:7.85%}.note{font-size:9px;margin:3mm 0 0;white-space:pre-wrap}@media screen{body{background:#e5e7eb;padding:18px}.sheet{width:216mm;min-height:279mm;margin:0 auto 18px;padding:9mm;background:white;box-shadow:0 4px 18px #0002}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{padding:0}}</style></head><body>${pages.join("")}</body></html>`;
         const w = window.open("", "_blank");
         if (!w) {
           notify("پنجره چاپ مسدود شده است؛ اجازه باز شدن پنجره‌ها را بدهید");
@@ -1498,7 +1520,9 @@
         w.document.write(html);
         w.document.close();
         w.focus();
-        w.onload = () => setTimeout(() => w.print(), 250);
+        (w.document.fonts?.ready || Promise.resolve()).then(() =>
+          setTimeout(() => w.print(), 250),
+        );
       }
       function remember() {
         undo = clone(state);
@@ -1529,6 +1553,7 @@
             title.value = "لیست حضور و غیاب خوابگاه";
           if (e.target.value === "selection")
             title.value = "فهرست انتخاب دانش‌آموزان";
+          $("printShowTitle").checked = true;
         }
       });
       document.addEventListener("click", async (e) => {
