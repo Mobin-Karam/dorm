@@ -21,6 +21,8 @@ The final list supports the device share sheet, Telegram, WhatsApp, Eitaa, and c
 
 Open **مدیریت → آماده‌سازی فرم چاپی**. The default sheet follows the two-page sample: six dorms on the first page and three on the second, with numbered names and seven blank marking boxes. Choose the dorms and whether to include all, selected, or unselected students. Optional controls add a title, date, responsible person, count, or note for another purpose. Select **پیش‌نمایش و چاپ**, then print or choose **Save as PDF** in the browser. Browser edits to the student list appear in the next printout.
 
+The print setup also offers a **غذاخوری** sheet for 7 or 14 days. Each day has separate **نهار** and **شام** boxes for every student. Dining sheets use landscape pages with one continuous list. The **یک ستون پیوسته** layout shows only a running number beside each name, in dorm and student order; **دو ستون خوابگاه** remains available for attendance and selection sheets. The attendance sheet keeps the two-column sample layout by default.
+
 ## Local preview
 
 Open `index.html` in a browser. Service-worker caching and installation work when served over HTTPS or localhost; direct `file://` opening still runs the page but does not enable those browser features.
