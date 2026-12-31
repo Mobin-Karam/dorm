@@ -1,85 +1,1884 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fb"><meta name="description" content="برنامه آفلاین ثبت حضور و غیاب خوابگاه‌ها"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icons/icon-192.png"><title>مدیریت خوابگاه | حضور و غیاب</title><style>
-@font-face{font-family:Vazirmatn;src:url('/assets/fonts/vazirmatn-variable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
-:root{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;--bg:#f7f8fb;--panel:#fff;--ink:#17233b;--muted:#748096;--line:#e7eaf0;--primary:#4f46e5;--soft:#eeedff;--green:#087f5b;--greenbg:#e9faf1;--red:#b93843;--shadow:0 10px 30px #1d2c4b08;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #aaa6ff;outline-offset:2px}.wrap{max-width:1000px;margin:auto;padding:16px 16px 120px}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;display:grid;place-items:center;background:var(--primary);color:#fff;border-radius:14px;font-size:23px}.brand strong{display:block;font-size:17px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.header-actions,.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:11px 14px;min-height:43px;font-weight:600}.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;min-height:35px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 15px}.heading h1{font-size:23px;letter-spacing:-.7px;margin:0}.heading p{color:var(--muted);font-size:13px;margin:7px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}.stat,.panel,.dormcard,.student{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:15px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}.panel{padding:16px;margin-bottom:14px}.progress{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:var(--primary);border-radius:99px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dormcard{text-align:right;padding:17px;display:block;width:100%;transition:.15s}.dormcard:hover{border-color:#b2adff;transform:translateY(-1px)}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.cardtop strong{font-size:16px}.muted{color:var(--muted);font-size:12px}.chip{display:inline-flex;align-items:center;padding:5px 9px;background:var(--soft);color:var(--primary);font-size:11px;border-radius:999px;font-weight:700}.chip.ok{background:var(--greenbg);color:var(--green)}.search{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:13px 15px;border-radius:12px;min-height:45px;outline:0}.toolbar{margin:12px 0 15px}.selection-toolbar{display:flex;gap:8px;max-width:380px;margin:8px 0 12px}.selection-toolbar .btn{flex:1}.studentlist{display:grid;gap:8px}.student{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:59px}.student .pick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:0;background:transparent;text-align:right;color:var(--ink);padding:3px}.check{height:25px;width:25px;flex:none;border:2px solid #cdd3df;border-radius:8px;display:grid;place-items:center;color:transparent}.student.active{border-color:#b9b4ff;background:var(--soft)}.student.active .check{background:var(--primary);border-color:var(--primary);color:white}.student .name{overflow-wrap:anywhere}.student .number{font-size:12px;color:var(--muted);width:22px;flex:none}.bottom{position:fixed;bottom:0;left:0;right:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);border-top:1px solid var(--line);z-index:5}.bottom-inner{max-width:968px;margin:auto;display:flex;gap:9px}.bottom .btn{flex:1}.mobile-nav{display:none}.mobile-nav-item{position:relative;display:flex;flex:1;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:10px;font-weight:700}.mobile-nav-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mobile-nav-item[aria-current=page]{color:var(--primary);background:var(--soft)}.nav-badge{position:absolute;top:0;inset-inline-start:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border:2px solid var(--panel);border-radius:99px;background:var(--primary);color:#fff;font-size:9px;line-height:13px;text-align:center}.hide{display:none!important}.empty{text-align:center;padding:40px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:7px}.sectiontitle{font-size:15px;margin:22px 0 10px}.grouphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.listline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.listline:last-child{border:0}.formrow{display:flex;gap:8px}.formrow .search{flex:1;min-width:0}.management{display:grid;gap:10px}.manageitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:20;background:#17233b;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 15px 40px #0002;max-width:90%;text-align:center}.tiny{font-size:11px;color:var(--muted)}.toggle{white-space:nowrap}.preview{white-space:pre-wrap;line-height:2;max-height:280px;overflow:auto;background:var(--bg);padding:14px;border-radius:12px;font-size:13px}.filter{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink)}.divider{border:0;border-top:1px solid var(--line);margin:18px 0}.kbd{background:var(--bg);padding:4px 7px;border-radius:6px}.dark{--bg:#101624;--panel:#1a2333;--ink:#edf1fb;--muted:#a1abc0;--line:#303c50;--soft:#302e59;--greenbg:#163c35;--shadow:none}.print-note{font-size:12px;color:var(--muted);margin:10px 0}.edit-field{width:100%;min-width:0;max-width:330px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px}.manageitem .actions{flex-shrink:0}textarea.search{min-height:85px;resize:vertical}.share-more{position:relative}.share-more summary{list-style:none;display:inline-flex;align-items:center}.share-more summary::-webkit-details-marker{display:none}.share-options{position:absolute;z-index:10;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;display:grid;gap:6px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.share-options .btn{text-align:right}.dark .toast{background:#edf1fb;color:#101624}@media(max-width:620px){.wrap{padding:15px 13px calc(142px + env(safe-area-inset-bottom))}.grid{grid-template-columns:1fr}.heading h1{font-size:20px}.stat{padding:12px}.stat b{font-size:20px}.header-actions .btn{padding:8px}.header-actions [data-action=settings]{display:none}.btn{font-size:13px}.brand strong{font-size:14px}.sub{font-size:11px}.dormcard{padding:15px}.formrow{flex-wrap:wrap}.formrow .search{flex-basis:100%}.management .manageitem{align-items:flex-start}.bottom{bottom:calc(66px + env(safe-area-inset-bottom));padding:8px 13px}.bottom-inner .btn{font-size:12px;padding:9px 7px}.mobile-nav{position:fixed;z-index:6;inset-inline:0;bottom:0;display:flex;align-items:center;gap:3px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));min-height:66px;background:color-mix(in srgb,var(--panel) 96%,transparent);border-top:1px solid var(--line);box-shadow:0 -6px 24px #1d2c4b0a;backdrop-filter:blur(14px)}html[data-page=home] .bottom,html[data-page=manage] .bottom,html[data-page=settings] .bottom{display:none}.mobile-nav-item:focus-visible{outline:3px solid #aaa6ff;outline-offset:-2px}}@media(min-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.studentlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f8fb" />
+    <meta
+      name="description"
+      content="برنامه آفلاین ثبت حضور و غیاب خوابگاه‌ها"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <title>مدیریت خوابگاه | حضور و غیاب</title>
+    <style>
+      @font-face {
+        font-family: Vazirmatn;
+        src: url("/assets/fonts/vazirmatn-variable.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+        --bg: #f7f8fb;
+        --panel: #fff;
+        --ink: #17233b;
+        --muted: #748096;
+        --line: #e7eaf0;
+        --primary: #4f46e5;
+        --soft: #eeedff;
+        --green: #087f5b;
+        --greenbg: #e9faf1;
+        --red: #b93843;
+        --shadow: 0 10px 30px #1d2c4b08;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #aaa6ff;
+        outline-offset: 2px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+        padding: 16px 16px 120px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 14px;
+        font-size: 23px;
+      }
+      .brand strong {
+        display: block;
+        font-size: 17px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .header-actions,
+      .actions,
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 11px 14px;
+        min-height: 43px;
+        font-weight: 600;
+      }
+      .btn.primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+      .btn.danger {
+        color: var(--red);
+      }
+      .btn.small {
+        padding: 7px 10px;
+        min-height: 35px;
+        font-size: 12px;
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        margin: 0 0 15px;
+      }
+      .heading h1 {
+        font-size: 23px;
+        letter-spacing: -0.7px;
+        margin: 0;
+      }
+      .heading p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 7px 0 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 0 0 20px;
+      }
+      .stat,
+      .panel,
+      .dormcard,
+      .student {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        box-shadow: var(--shadow);
+      }
+      .stat {
+        padding: 15px;
+      }
+      .stat b {
+        display: block;
+        font-size: 23px;
+      }
+      .stat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .panel {
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .progress {
+        height: 7px;
+        border-radius: 99px;
+        background: var(--line);
+        overflow: hidden;
+        margin-top: 12px;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        border-radius: 99px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .dormcard {
+        text-align: right;
+        padding: 17px;
+        display: block;
+        width: 100%;
+        transition: 0.15s;
+      }
+      .dormcard:hover {
+        border-color: #b2adff;
+        transform: translateY(-1px);
+      }
+      .cardtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .cardtop strong {
+        font-size: 16px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        background: var(--soft);
+        color: var(--primary);
+        font-size: 11px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .chip.ok {
+        background: var(--greenbg);
+        color: var(--green);
+      }
+      .search {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        padding: 13px 15px;
+        border-radius: 12px;
+        min-height: 45px;
+        outline: 0;
+      }
+      .toolbar {
+        margin: 12px 0 15px;
+      }
+      .selection-toolbar {
+        display: flex;
+        gap: 8px;
+        max-width: 380px;
+        margin: 8px 0 12px;
+      }
+      .selection-toolbar .btn {
+        flex: 1;
+      }
+      .studentlist {
+        display: grid;
+        gap: 8px;
+      }
+      .student {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        min-height: 59px;
+      }
+      .student .pick {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        text-align: right;
+        color: var(--ink);
+        padding: 3px;
+      }
+      .check {
+        height: 25px;
+        width: 25px;
+        flex: none;
+        border: 2px solid #cdd3df;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: transparent;
+      }
+      .student.active {
+        border-color: #b9b4ff;
+        background: var(--soft);
+      }
+      .student.active .check {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+      .student .name {
+        overflow-wrap: anywhere;
+      }
+      .student .number {
+        font-size: 12px;
+        color: var(--muted);
+        width: 22px;
+        flex: none;
+      }
+      .bottom {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 12px max(16px, env(safe-area-inset-right))
+          calc(12px + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--panel) 95%, transparent);
+        border-top: 1px solid var(--line);
+        z-index: 5;
+      }
+      .bottom-inner {
+        max-width: 968px;
+        margin: auto;
+        display: flex;
+        gap: 9px;
+      }
+      .bottom .btn {
+        flex: 1;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .mobile-nav-item {
+        position: relative;
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        min-height: 52px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 3px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .mobile-nav-item svg {
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .mobile-nav-item[aria-current="page"] {
+        color: var(--primary);
+        background: var(--soft);
+      }
+      .nav-badge {
+        position: absolute;
+        top: 0;
+        inset-inline-start: calc(50% + 6px);
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border: 2px solid var(--panel);
+        border-radius: 99px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 9px;
+        line-height: 13px;
+        text-align: center;
+      }
+      .hide {
+        display: none !important;
+      }
+      .empty {
+        text-align: center;
+        padding: 40px 15px;
+        color: var(--muted);
+      }
+      .empty b {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 7px;
+      }
+      .sectiontitle {
+        font-size: 15px;
+        margin: 22px 0 10px;
+      }
+      .grouphead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .listline {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .listline:last-child {
+        border: 0;
+      }
+      .formrow {
+        display: flex;
+        gap: 8px;
+      }
+      .formrow .search {
+        flex: 1;
+        min-width: 0;
+      }
+      .management {
+        display: grid;
+        gap: 10px;
+      }
+      .manageitem {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .toast {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        background: #17233b;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        box-shadow: 0 15px 40px #0002;
+        max-width: 90%;
+        text-align: center;
+      }
+      .tiny {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .toggle {
+        white-space: nowrap;
+      }
+      .preview {
+        white-space: pre-wrap;
+        line-height: 2;
+        max-height: 280px;
+        overflow: auto;
+        background: var(--bg);
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 13px;
+      }
+      .filter {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 10px;
+        color: var(--ink);
+      }
+      .divider {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0;
+      }
+      .kbd {
+        background: var(--bg);
+        padding: 4px 7px;
+        border-radius: 6px;
+      }
+      .dark {
+        --bg: #101624;
+        --panel: #1a2333;
+        --ink: #edf1fb;
+        --muted: #a1abc0;
+        --line: #303c50;
+        --soft: #302e59;
+        --greenbg: #163c35;
+        --shadow: none;
+      }
+      .print-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .edit-field {
+        width: 100%;
+        min-width: 0;
+        max-width: 330px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      .manageitem .actions {
+        flex-shrink: 0;
+      }
+      textarea.search {
+        min-height: 85px;
+        resize: vertical;
+      }
+      .share-more {
+        position: relative;
+      }
+      .share-more summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .share-more summary::-webkit-details-marker {
+        display: none;
+      }
+      .share-options {
+        position: absolute;
+        z-index: 10;
+        top: calc(100% + 6px);
+        inset-inline-end: 0;
+        min-width: 190px;
+        display: grid;
+        gap: 6px;
+        padding: 8px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .share-options .btn {
+        text-align: right;
+      }
+      .dark .toast {
+        background: #edf1fb;
+        color: #101624;
+      }
+      @media (max-width: 620px) {
+        .wrap {
+          padding: 15px 13px calc(142px + env(safe-area-inset-bottom));
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .heading h1 {
+          font-size: 20px;
+        }
+        .stat {
+          padding: 12px;
+        }
+        .stat b {
+          font-size: 20px;
+        }
+        .header-actions .btn {
+          padding: 8px;
+        }
+        .header-actions [data-action="settings"] {
+          display: none;
+        }
+        .btn {
+          font-size: 13px;
+        }
+        .brand strong {
+          font-size: 14px;
+        }
+        .sub {
+          font-size: 11px;
+        }
+        .dormcard {
+          padding: 15px;
+        }
+        .formrow {
+          flex-wrap: wrap;
+        }
+        .formrow .search {
+          flex-basis: 100%;
+        }
+        .management .manageitem {
+          align-items: flex-start;
+        }
+        .bottom {
+          bottom: calc(66px + env(safe-area-inset-bottom));
+          padding: 8px 13px;
+        }
+        .bottom-inner .btn {
+          font-size: 12px;
+          padding: 9px 7px;
+        }
+        .mobile-nav {
+          position: fixed;
+          z-index: 6;
+          inset-inline: 0;
+          bottom: 0;
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+          min-height: 66px;
+          background: color-mix(in srgb, var(--panel) 96%, transparent);
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -6px 24px #1d2c4b0a;
+          backdrop-filter: blur(14px);
+        }
+        html[data-page="home"] .bottom,
+        html[data-page="manage"] .bottom,
+        html[data-page="settings"] .bottom {
+          display: none;
+        }
+        .mobile-nav-item:focus-visible {
+          outline: 3px solid #aaa6ff;
+          outline-offset: -2px;
+        }
+      }
+      @media (min-width: 800px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .studentlist {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
 
-.result-mode{display:grid;gap:9px;margin:0 0 14px}.result-mode-label{font-size:13px}.mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.mode-option{min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-weight:700}.mode-option[aria-pressed="true"]{background:var(--panel);border-color:#c5c2ff;color:var(--primary);box-shadow:0 2px 8px #1d2c4b0a}.share-card{padding:16px;margin:0 0 14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:var(--shadow)}.share-card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.share-card-head strong{font-size:14px}.share-card-head p{margin:4px 0 0;line-height:1.7}.share-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--primary)}.share-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.share-main{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;font-size:14px}.share-main svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.share-platforms,.share-utilities{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.share-platforms{margin-top:10px}.share-platforms .btn{min-width:78px}.share-utilities{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}.output-preview{margin-top:14px}.output-preview summary{cursor:pointer;color:var(--muted);font-size:12px}.output-preview[open] summary{margin-bottom:8px}.dark .mode-option[aria-pressed="true"]{border-color:#625dd1;box-shadow:none}@media(max-width:620px){.share-card{padding:13px}.share-platforms .btn{flex:1;min-width:0}.share-utilities>.btn,.share-utilities>.share-more{flex:1}.share-utilities .btn{text-align:center}.share-options{inset-inline-end:0;inset-inline-start:auto}}
-</style></head><body><div class="wrap"><header class="header"><div class="brand"><span class="logo">⌂</span><div><strong>مدیریت حضور خوابگاه</strong><div class="sub">ساده، سریع و بدون نیاز به اینترنت</div></div></div><div class="header-actions"><button class="btn small hide" id="installApp" data-action="install">نصب برنامه</button><button class="btn small" data-action="theme" title="تغییر حالت نمایش">◐</button><button class="btn small" data-action="settings">⚙ تنظیمات</button></div></header><main id="app"></main></div><div class="bottom hide" id="bottom"><div class="bottom-inner" id="bottomContent"></div></div><nav class="mobile-nav" id="mobileNav" aria-label="ناوبری اصلی"><button class="mobile-nav-item" type="button" data-action="home" data-nav="home" aria-label="خوابگاه‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span>خوابگاه‌ها</span></button><button class="mobile-nav-item" type="button" data-action="final" data-nav="final" aria-label="نتیجه نهایی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v16H5V5h3Z"/><path d="M9 3h6v4H9zM8.5 12l1.5 1.5 3-3M8.5 17l1.5 1.5 3-3M15 12h2M15 17h2"/></svg><span>نتیجه</span><span id="mobileResultCount" class="nav-badge hide" aria-hidden="true"></span></button><button class="mobile-nav-item" type="button" data-action="manage" data-nav="manage" aria-label="مدیریت اسامی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20"/><circle cx="9.5" cy="7" r="4"/><path d="M16 4.5a4 4 0 0 1 0 7.8M18 14a4.5 4.5 0 0 1 3 4.25V20"/></svg><span>مدیریت</span></button><button class="mobile-nav-item" type="button" data-action="settings" data-nav="settings" aria-label="تنظیمات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.2 2.1-1.4-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.5h-2.4l-.3-1.5a7.7 7.7 0 0 1-1.7-1l-1.4.5-1.2-2.1 1.1-.9a7.5 7.5 0 0 1 0-2l-1.1-.9 1.2-2.1 1.4.5a7.7 7.7 0 0 1 1.7-1l.3-1.5h2.4l.2 1.5a7.7 7.7 0 0 1 1.7 1l1.4-.5 1.2 2.1-1.1.9a7.5 7.5 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>تنظیمات</span></button></nav><div class="toast hide" id="toast" role="status"></div><input type="file" accept="application/json,.json" id="importFile" class="hide"><script>
-let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hide')});window.addEventListener('appinstalled',()=>{installPrompt=null;const b=document.getElementById('installApp');if(b)b.classList.add('hide')});
-const INITIAL=[{"id": "1", "name": "خوابگاه 1", "students": [{"id": "1-1", "name": "علی عبد الله شادان"}, {"id": "1-2", "name": "معاذ احمدی"}, {"id": "1-3", "name": "ایوبی فر"}, {"id": "1-4", "name": "حامد مصلحی"}, {"id": "1-5", "name": "محمد برزگر"}, {"id": "1-6", "name": "ابوبکر نیکو زاده"}, {"id": "1-7", "name": "جاسم دیده بر"}, {"id": "1-8", "name": "ماجد مصلحی"}, {"id": "1-9", "name": "میثم بازافکن"}, {"id": "1-10", "name": "مسلم دو حرف"}]}, {"id": "2", "name": "خوابگاه 2", "students": [{"id": "2-1", "name": "احسان صدیقی"}, {"id": "2-2", "name": "سید حمدان حسینی"}, {"id": "2-3", "name": "سعید قصابی"}, {"id": "2-4", "name": "یونس چوبکی"}, {"id": "2-5", "name": "روان سالار"}, {"id": "2-6", "name": "بلال بازافکن"}, {"id": "2-7", "name": "سعید شهداد زهی"}, {"id": "2-8", "name": "امیر حسین یوسفی"}, {"id": "2-9", "name": "مصطفی تنگریز"}, {"id": "2-10", "name": "اسامه پناهنده"}, {"id": "2-11", "name": "هشام محمدی"}]}, {"id": "3", "name": "خوابگاه 3", "students": [{"id": "3-1", "name": "شیث همنگ پور"}, {"id": "3-2", "name": "دریافتی"}, {"id": "3-3", "name": "جاشویی"}, {"id": "3-4", "name": "روز فراخ"}, {"id": "3-5", "name": "جلفایی"}, {"id": "3-6", "name": "امیر زاده"}, {"id": "3-7", "name": "پاکنیان"}, {"id": "3-8", "name": "عرفان واحد"}, {"id": "3-9", "name": "عنایتی"}, {"id": "3-10", "name": "عبدالله لمزانی"}, {"id": "3-11", "name": "گوچی زاده"}]}, {"id": "4", "name": "خوابگاه 4", "students": [{"id": "4-1", "name": "عبد الکریم پاز"}, {"id": "4-2", "name": "عبدالرئوف بادروج"}, {"id": "4-3", "name": "آهردادی"}, {"id": "4-4", "name": "طاها عالی"}, {"id": "4-5", "name": "مبین اطهریان"}, {"id": "4-6", "name": "متین چاهنورد"}, {"id": "4-7", "name": "شفیقی"}, {"id": "4-8", "name": "حسام ملا زهی"}, {"id": "4-9", "name": "امیر محمد یوسفی"}, {"id": "4-10", "name": "محمد رضا آذرگون"}, {"id": "4-11", "name": "منعم سوختگاه"}, {"id": "4-12", "name": "بنیامین پرنون"}]}, {"id": "5", "name": "خوابگاه 5", "students": [{"id": "5-1", "name": "مبین کرم"}, {"id": "5-2", "name": "پارسا بدویی"}, {"id": "5-3", "name": "ماهر بدویی"}, {"id": "5-4", "name": "حارث پسندیده پور"}, {"id": "5-5", "name": "عبد الباسط موسوی"}, {"id": "5-6", "name": "محمد آذر گون"}, {"id": "5-7", "name": "مبین آب در دیده"}, {"id": "5-8", "name": "بنیامین هواداران"}, {"id": "5-9", "name": "یحیی خنیاگر"}, {"id": "5-10", "name": "سعدی جهان آرا"}, {"id": "5-11", "name": "محمود رزم پور"}]}, {"id": "6", "name": "خوابگاه 6", "students": [{"id": "6-1", "name": "عبدالفتاح کهن کریمی"}, {"id": "6-2", "name": "محمد سعید لنگان"}, {"id": "6-3", "name": "محمد رحیمی"}, {"id": "6-4", "name": "محمد زارعی"}, {"id": "6-5", "name": "طارق لنگان"}, {"id": "6-6", "name": "حسین بر"}, {"id": "6-7", "name": "رستخیز"}, {"id": "6-8", "name": "مصعب بهمن"}, {"id": "6-9", "name": "معین آذرگون"}, {"id": "6-10", "name": "سلمان صادقی"}, {"id": "6-11", "name": "آلبیا"}, {"id": "6-12", "name": "احمد تنگریز"}]}, {"id": "7", "name": "خوابگاه 7", "students": [{"id": "7-1", "name": "سمیع الحق"}, {"id": "7-2", "name": "مصیب ملا زهی"}, {"id": "7-3", "name": "عبدالکریم معینی"}, {"id": "7-4", "name": "چاله حب"}, {"id": "7-5", "name": "رامند"}, {"id": "7-6", "name": "بی جاده"}, {"id": "7-7", "name": "کریم بلوچی"}, {"id": "7-8", "name": "حسن خاوری"}, {"id": "7-9", "name": "انجام روز"}, {"id": "7-10", "name": "منصور تنگریز"}, {"id": "7-11", "name": "طاها محمد پور"}, {"id": "7-12", "name": "احسان ملک زاده"}]}, {"id": "13", "name": "خوابگاه 13", "students": [{"id": "13-1", "name": "رسوار"}, {"id": "13-2", "name": "نجینی"}, {"id": "13-3", "name": "مقدس"}, {"id": "13-4", "name": "هنگ نژاد"}, {"id": "13-5", "name": "رامشی"}, {"id": "13-6", "name": "مظفری"}, {"id": "13-7", "name": "تن زاده"}, {"id": "13-8", "name": "سعید کهن کریمی"}, {"id": "13-9", "name": "عبدالواحدی"}, {"id": "13-10", "name": "ایهاب روانبد"}, {"id": "13-11", "name": "خالد شهداد زهی"}, {"id": "13-12", "name": "امانی"}]}, {"id": "16", "name": "خوابگاه 16", "students": [{"id": "16-1", "name": "اکبری"}, {"id": "16-2", "name": "سعدی صحرایی"}, {"id": "16-3", "name": "بهامین"}, {"id": "16-4", "name": "سلیمی نیا"}, {"id": "16-5", "name": "بنا زاده"}, {"id": "16-6", "name": "درواع"}, {"id": "16-7", "name": "توشه گر"}, {"id": "16-8", "name": "پرپور"}, {"id": "16-9", "name": "دهبانی"}]}];
-const KEY='dorm-app-persian-v1',SETTINGS='dorm-app-settings-v2';
-const $=id=>document.getElementById(id);const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clone=x=>JSON.parse(JSON.stringify(x));const fresh=()=>({dorms:clone(INITIAL),selected:{},done:{}});
-let state;try{let v=JSON.parse(localStorage.getItem(KEY));state=v&&Array.isArray(v.dorms)&&v.selected&&v.done?v:fresh()}catch{state=fresh()}
-let prefs={};try{prefs=JSON.parse(localStorage.getItem(SETTINGS))||{}}catch{};if(prefs.dark)document.documentElement.classList.add('dark');
-let page='home',active=null,query='',filter='all',outputType='attendance',undo=null,toastTimer;
-const dorm=()=>state.dorms.find(d=>d.id===active);const all=()=>state.dorms.flatMap(d=>d.students.map(s=>({...s,dormId:d.id,dormName:d.name})));const chosen=()=>all().filter(s=>state.selected[s.id]);const count=d=>d.students.filter(s=>state.selected[s.id]).length;const confirmed=()=>state.dorms.filter(d=>state.done[d.id]).length;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{notify('ذخیره نشد؛ از اطلاعات پشتیبان بگیرید')}}
-function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hide'),2700)}
-const button=(text,action,cls='',id='')=>`<button class="btn ${cls}" data-action="${action}" ${id?`data-id="${safe(id)}"`:''}>${text}</button>`;
-function navigate(to,id){page=to;if(id!==undefined)active=id;query='';filter='all';render();scrollTo({top:0,behavior:'instant'})}
-function footer(html){$('bottom').classList.toggle('hide',!html);$('bottomContent').innerHTML=html||''}
-function progress(n,total){return `<div class="progress"><i style="width:${total?100*n/total:0}%"></i></div>`}
-function render(){let out='',foot='',n=chosen().length,total=all().length;document.documentElement.dataset.page=page;
-if(page==='home'){
-out=`<div class="heading"><div><h1>خوابگاه‌ها</h1><p>برای ثبت حضور، یک خوابگاه را انتخاب کنید.</p></div>${button('فهرست نهایی ←','final','small')}</div><div class="stats"><div class="stat"><b>${state.dorms.length}</b><span>خوابگاه</span></div><div class="stat"><b>${total}</b><span>دانش‌آموز</span></div><div class="stat"><b>${n}</b><span>انتخاب‌شده</span></div></div><div class="panel"><div class="grouphead"><strong>پیشرفت بررسی خوابگاه‌ها</strong><span class="muted">${confirmed()} از ${state.dorms.length} تأیید شده</span></div>${progress(confirmed(),state.dorms.length)}</div><input id="search" class="search" placeholder="جستجوی خوابگاه یا نام دانش‌آموز..." value="${safe(query)}" aria-label="جستجو"><div class="grid" style="margin-top:14px">${state.dorms.filter(d=>(d.name+' '+d.students.map(s=>s.name).join(' ')).includes(query)).map(d=>`<button class="dormcard" data-action="open" data-id="${safe(d.id)}"><div class="cardtop"><strong>${safe(d.name)}</strong><span class="chip ${state.done[d.id]?'ok':''}">${state.done[d.id]?'✓ تأیید شده':'در انتظار'}</span></div><p class="muted">${d.students.length} دانش‌آموز · ${count(d)} انتخاب‌شده</p>${progress(count(d),d.students.length)}</button>`).join('')||'<div class="empty">موردی یافت نشد</div>'}</div>`;
-foot=button(`مشاهده فهرست نهایی (${n})`,'final','primary')+button('مدیریت اسامی','manage');
-}else if(page==='dorm'){
-let d=dorm();if(!d){navigate('home');return}let visible=d.students.filter(s=>s.name.includes(query)&& (filter==='all'||(filter==='selected'?!!state.selected[s.id]:!state.selected[s.id])));
-out=`<div class="heading"><div><h1>${safe(d.name)}</h1><p>${count(d)} نفر از ${d.students.length} انتخاب‌شده ${state.done[d.id]?'· تأیید شده':''}</p></div>${button('بازگشت','home','small')}</div><div class="panel">${progress(count(d),d.students.length)}<div class="toolbar">${button('ویرایش اسامی','editDorm','small')}${button('چاپ خوابگاه','printDorm','small')}</div><input id="search" class="search" placeholder="جستجوی نام دانش‌آموز..." value="${safe(query)}"><div class="toolbar"><select class="filter" id="filter"><option value="all" ${filter==='all'?'selected':''}>همه دانش‌آموزان</option><option value="selected" ${filter==='selected'?'selected':''}>فقط انتخاب‌شده‌ها</option><option value="unselected" ${filter==='unselected'?'selected':''}>انتخاب‌نشده‌ها</option></select><span class="muted">برای انتخاب، روی نام بزنید.</span></div><div class="selection-toolbar" role="group" aria-label="انتخاب گروهی دانش‌آموزان">${button('انتخاب همه','selectAll','small')}${button('لغو همه','clearAll','small')}</div></div><div class="studentlist">${visible.map((s,i)=>`<div class="student ${state.selected[s.id]?'active':''}"><button class="pick" data-action="toggle" data-id="${safe(s.id)}" aria-pressed="${!!state.selected[s.id]}"><span class="check">✓</span><span class="name">${safe(s.name)}</span></button><span class="number">${d.students.indexOf(s)+1}</span></div>`).join('')||'<div class="panel empty">دانش‌آموزی یافت نشد.</div>'}</div>`;
-foot=button('✓ ثبت و بازگشت','confirm','primary')+button(`فهرست نهایی (${n})`,'final');
-}else if(page==='final'){
-let unselectedTotal=total-n;
-const outputName=outputType==='attendance'?'حضور و غیاب':'انتخاب';
-const selectedPanels=state.dorms.map(d=>{let arr=d.students.filter(s=>state.selected[s.id]);return arr.length?`<div class="panel"><div class="grouphead"><strong>${safe(d.name)}</strong><span class="chip">${arr.length} ${outputType==='attendance'?'حاضر':'انتخاب‌شده'}</span></div>${arr.map(s=>`<div class="listline"><span>${safe(s.name)}</span>${button('حذف','removeSelected','small danger',s.id)}</div>`).join('')}</div>`:''}).join('');
-const unselectedPanels=state.dorms.map(d=>{let arr=d.students.filter(s=>!state.selected[s.id]);return arr.length?`<div class="panel"><div class="grouphead"><strong>${safe(d.name)}</strong><span class="chip">${arr.length} ${outputType==='attendance'?'غایب':'انتخاب‌نشده'}</span></div>${arr.map((s,i)=>`<div class="listline"><span>${safe(s.name)}</span><span class="tiny">${i+1}</span></div>`).join('')}</div>`:''}).join('');
-out=`<div class="heading"><div><h1>نتیجه نهایی ${outputName}</h1><p>${outputType==='attendance'?`${n} حاضر · ${unselectedTotal} غایب · ${total} دانش‌آموز در مجموع`:`${n} دانش‌آموز انتخاب شده‌اند.`}</p></div>${button('بازگشت','home','small')}</div><section class="result-mode" role="group" aria-label="نوع متن خروجی"><strong class="result-mode-label">نوع خروجی</strong><div class="mode-options"><button type="button" class="mode-option" data-action="setOutputType" data-type="attendance" aria-pressed="${outputType==='attendance'}">حضور و غیاب</button><button type="button" class="mode-option" data-action="setOutputType" data-type="selection" aria-pressed="${outputType==='selection'}">انتخاب</button></div><p class="muted mode-description" aria-live="polite">${outputType==='attendance'?'همه دانش‌آموزان همراه با وضعیت حاضر و غایب در خروجی می‌آیند.':'فقط دانش‌آموزان انتخاب‌شده در خروجی می‌آیند.'}</p></section><section class="share-card" aria-label="اشتراک‌گذاری و دریافت خروجی"><div class="share-card-head"><span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><div><strong>ارسال خروجی ${outputName}</strong><p class="muted">متن را با برنامه‌های گوشی یا پیام‌رسان‌ها به‌اشتراک بگذارید.</p></div></div><button type="button" class="btn primary share-main" data-action="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg><span>اشتراک‌گذاری در برنامه‌ها</span></button><div class="share-platforms" role="group" aria-label="ارسال مستقیم">${button('تلگرام','shareTelegram','small')}${button('واتساپ','shareWhatsApp','small')}${button('ایتا','shareEitaa','small')}</div><div class="share-utilities">${button('کپی متن','copy','small')}${button('دریافت TXT','txt','small')}${button('چاپ انتخاب‌شده‌ها','printSelected','small')}<details class="share-more"><summary class="btn small">بیشتر</summary><div class="share-options">${button('بله · کپی و بازکردن','shareBale','small')}${button('اینستاگرام · کپی و بازکردن','shareInstagram','small')}${button('پیامک','shareSMS','small')}${button('ایمیل','shareEmail','small')}</div></details>${button('لغو انتخاب‌ها','reset','danger small')}</div><details class="output-preview"><summary>پیش‌نمایش متن ${outputName}</summary><pre class="preview" id="preview">${safe(numbered())}</pre></details></section><h2 class="sectiontitle">${outputType==='attendance'?'حاضر':'انتخاب‌شده‌ها'} (${n})</h2>${selectedPanels||'<div class="panel empty">هنوز دانش‌آموزی انتخاب نشده است.</div>'}<h2 class="sectiontitle">${outputType==='attendance'?'غایب':'انتخاب‌نشده‌ها'} (${unselectedTotal})</h2>${unselectedPanels||'<div class="panel empty">همه دانش‌آموزان انتخاب شده‌اند.</div>'}`;
-foot=button(`کپی ${outputName}`,'copy','primary')+button('خوابگاه‌ها','home');
-}else if(page==='manage'){
-out=`<div class="heading"><div><h1>مدیریت خوابگاه‌ها</h1><p>نام خوابگاه‌ها و دانش‌آموزان را ویرایش کنید.</p></div>${button('بازگشت','home','small')}</div><div class="panel"><strong>افزودن خوابگاه</strong><div class="formrow" style="margin-top:12px"><input class="search" id="newDorm" placeholder="نام خوابگاه جدید">${button('افزودن','addDorm','primary')}</div><div class="toolbar">${button('🖨 چاپ فرم همه خوابگاه‌ها','printAll','primary')}${button('چاپ فهرست انتخاب‌شده‌ها','printSelected')}</div><p class="print-note">فرم چاپی شامل هفت ستون خالی برای ثبت حضور و غیاب است.</p></div><div class="panel management">${state.dorms.map(d=>`<div class="manageitem"><div><strong>${safe(d.name)}</strong><div class="muted">${d.students.length} دانش‌آموز</div></div><div class="actions">${button('ویرایش نام','editDormName','small',d.id)}${button('دانش‌آموزان','editDormId','small',d.id)}${button('حذف','deleteDorm','small danger',d.id)}</div></div>`).join('')}</div>`;
-}else if(page==='editDorm'){
-let d=dorm();if(!d){navigate('manage');return}out=`<div class="heading"><div><h1>ویرایش ${safe(d.name)}</h1><p>تغییرات به‌صورت خودکار ذخیره می‌شوند.</p></div>${button('بازگشت','dorm','small')}</div><div class="panel"><strong>نام خوابگاه</strong><div class="formrow" style="margin-top:12px"><input class="search" id="rename" value="${safe(d.name)}">${button('ذخیره','rename','primary')}</div><hr class="divider"><strong>افزودن دانش‌آموز</strong><div class="formrow" style="margin-top:12px"><textarea class="search" id="newStudent" rows="2" placeholder="نام و نام خانوادگی؛ برای افزودن چند نفر، هر نام را در یک خط بنویسید"></textarea>${button('افزودن','addStudent','primary')}</div><p class="tiny">می‌توانید چند نام را در چند خط وارد کنید.</p></div><div class="panel management">${d.students.map((s,i)=>`<div class="manageitem"><div><span class="muted">${i+1}. </span>${safe(s.name)}</div><div class="actions">${button('ویرایش','editStudent','small',s.id)}${button('حذف','deleteStudent','small danger',s.id)}</div></div>`).join('')||'<div class="empty">هنوز دانش‌آموزی وجود ندارد.</div>'}</div>`;
-}else if(page==='settings'){
-out=`<div class="heading"><div><h1>تنظیمات و پشتیبان</h1><p>مدیریت اطلاعات و ظاهر برنامه</p></div>${button('بازگشت','home','small')}</div><div class="panel"><strong>پشتیبان‌گیری</strong><p class="muted">برای انتقال اطلاعات به گوشی یا مرورگر دیگر، فایل پشتیبان بگیرید.</p><div class="toolbar">${button('دریافت فایل JSON','backup','primary')}${button('بازیابی از JSON','import')}</div></div><div class="panel"><strong>شروع نوبت جدید</strong><p class="muted">انتخاب‌ها و تأییدها پاک می‌شوند اما اسامی دانش‌آموزان باقی می‌مانند.</p>${button('شروع انتخاب جدید','reset','danger')}</div><div class="panel"><strong>نمایش</strong><p class="muted">حالت روشن یا تیره</p>${button('تغییر حالت نمایش','theme')}</div><div class="panel"><strong>چاپ فرم حضور و غیاب</strong><p class="muted">مانند فایل نمونه: دو ستون خوابگاه، شماره و نام دانش‌آموز و هفت خانه خالی.</p><div class="toolbar">${button('چاپ همه دانش‌آموزان','printAll','primary')}${button('چاپ انتخاب‌شده‌ها','printSelected')}</div></div><div class="panel"><strong>درباره داده‌ها</strong><p class="muted">اطلاعات فقط در همین مرورگر ذخیره می‌شوند. برای جلوگیری از حذف اتفاقی اطلاعات، مرتب پشتیبان بگیرید.</p></div>`;
-}
-$('app').innerHTML=out;footer(foot);const currentNav=page==='final'?'final':page==='manage'||page==='editDorm'?'manage':page==='settings'?'settings':'home';$('mobileNav').querySelectorAll('[data-nav]').forEach(item=>{if(item.dataset.nav===currentNav)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')});const badge=$('mobileResultCount');badge.textContent=n;badge.classList.toggle('hide',!n)}
-function mark(d){state.done[d.id]=false;save()};function numbered(){const totalStudents=all().length,selectedCount=chosen().length,unselectedCount=totalStudents-selectedCount;const groups=isSelected=>state.dorms.map(d=>{const names=d.students.filter(s=>!!state.selected[s.id]===isSelected);const label=outputType==='attendance'?(isSelected?'حاضر':'غایب'):(isSelected?'انتخاب‌شده':'انتخاب‌نشده');return names.length?`${d.name} — ${label} (${names.length} نفر)\n${names.map((s,i)=>`${i+1}. ${s.name}`).join('\n')}`:null}).filter(Boolean).join('\n\n');const selectedGroups=groups(true),unselectedGroups=outputType==='attendance'?groups(false):'';if(outputType==='selection')return `فهرست انتخاب دانش‌آموزان\nتعداد انتخاب‌شده: ${selectedCount} نفر`+(selectedGroups?`\n\n${selectedGroups}`:'\n\nهنوز دانش‌آموزی انتخاب نشده است.');return `فهرست حضور و غیاب خوابگاه\nکل دانش‌آموزان: ${totalStudents}\nحاضر: ${selectedCount}\nغایب: ${unselectedCount}`+(selectedGroups?`\n\n${selectedGroups}`:'')+(unselectedGroups?`\n\n${unselectedGroups}`:'')}
-function download(filename,data,mime){let url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-async function copyText(){let value=numbered();if(!value){notify('ابتدا نام‌ها را انتخاب کنید');return}try{await navigator.clipboard.writeText(value);notify('نتیجه کامل کپی شد ✓')}catch{let t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();try{if(!document.execCommand('copy'))throw Error();notify('نتیجه کامل کپی شد ✓')}catch{prompt('متن را انتخاب و کپی کنید:',value)}t.remove()}}
-async function shareResult(){const value=numbered();if(!all().length){notify('فهرستی برای اشتراک‌گذاری وجود ندارد');return}try{if(navigator.share){await navigator.share({title:`فهرست ${outputType==='attendance'?'حضور و غیاب':'انتخاب'} خوابگاه`,text:value});return}await copyText()}catch(e){if(e.name!=='AbortError')notify('اشتراک‌گذاری انجام نشد')}}
-function shareDirect(platform){const value=numbered();if(!all().length){notify('فهرستی برای اشتراک‌گذاری وجود ندارد');return}const text=encodeURIComponent(value);const urls={telegram:`https://t.me/share/url?text=${text}`,whatsapp:`https://wa.me/?text=${text}`,eitaa:`https://eitaa.com/share/url?url=${encodeURIComponent(location.href)}&text=${text}`,sms:`sms:?body=${text}`,email:`mailto:?subject=${encodeURIComponent(`فهرست ${outputType==='attendance'?'حضور و غیاب':'انتخاب'} خوابگاه`)}&body=${text}`};const url=urls[platform];if(url)window.open(url,'_blank','noopener,noreferrer')}
-async function copyAndOpen(platform){const value=numbered();if(!all().length){notify('فهرستی برای اشتراک‌گذاری وجود ندارد');return}const urls={bale:'https://ble.ir',instagram:'https://www.instagram.com/'};const url=urls[platform];if(url)window.open(url,'_blank','noopener,noreferrer');try{await navigator.clipboard.writeText(value);notify(platform==='instagram'?'فهرست کپی شد؛ در اینستاگرام جای‌گذاری کنید':'فهرست کپی شد؛ در بله جای‌گذاری کنید')}catch{await copyText()}}
-function printSheet(mode){
- const onlySelected=mode==='selected',oneDorm=mode==='dorm';
- const dorms=(oneDorm?state.dorms.filter(d=>d.id===active):state.dorms).map(d=>({...d,students:d.students.filter(s=>!onlySelected||state.selected[s.id])})).filter(d=>!onlySelected||d.students.length);
- if(!dorms.length){notify('دانش‌آموزی برای چاپ وجود ندارد');return}
- const esc=safe,cols=7;
- const groups=dorms.map(d=>{let rows=Math.max(12,d.students.length);return `<section class="dorm"><table><thead><tr><th class="dormtitle" colspan="${cols+2}">${esc(d.name)} — ${d.students.length} نفر</th></tr></thead><tbody>${Array.from({length:rows},(_,i)=>{let st=d.students[i];return `<tr><td class="num">${i+1}</td><td class="person">${st?esc(st.name):'&nbsp;'}</td>${'<td class="tick"></td>'.repeat(cols)}</tr>`}).join('')}</tbody></table></section>`}).join('');
- const html=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>فرم حضور و غیاب خوابگاه</title><style>@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;margin:0;color:#111}h1{text-align:center;font-size:15px;margin:0 0 8px}.meta{display:flex;justify-content:space-between;font-size:10px;margin-bottom:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.dorm{break-inside:avoid;page-break-inside:avoid}table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:10px}th,td{border:1px solid #555;text-align:center;padding:2px;height:24px}.dormtitle{background:#cbd8ef;font-weight:bold;font-size:12px;height:26px}.num{width:7%;font-weight:bold}.person{width:44%;text-align:right;padding-right:5px;font-weight:600;overflow-wrap:anywhere}.tick{width:7%}.dorm:nth-child(even) .dormtitle{background:#d9d9d9}.foot{margin-top:8px;font-size:10px;text-align:center}@media screen{body{max-width:900px;margin:20px auto;padding:15px;background:#fff}}@media print{.grid{gap:6px}th,td{height:23px}.dorm{margin-bottom:2px}}</style></head><body><h1>لیست حضور و غیاب خوابگاه</h1><div class="meta"><span>تاریخ: ........................</span><span>تعداد کل: ${dorms.reduce((n,d)=>n+d.students.length,0)} نفر</span><span>مسئول: ........................</span></div><div class="grid">${groups}</div></body></html>`;
- const w=window.open('','_blank');if(!w){notify('پنجره چاپ مسدود شده است؛ اجازه باز شدن پنجره‌ها را بدهید');return}w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350);
-}
-function remember(){undo=clone(state)}function id(){return 'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
-document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;let pos=e.target.selectionStart;render();let el=$('search');el.focus();el.setSelectionRange(pos,pos)}});
-document.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;render()}});
-document.addEventListener('click',async e=>{let b=e.target.closest('[data-action]');if(!b)return;let action=b.dataset.action,sid=b.dataset.id,d=dorm();const shareDetails=b.closest('.share-more');if(shareDetails)shareDetails.open=false;switch(action){
-case 'home':case 'final':case 'manage':case 'settings':navigate(action);break;case 'setOutputType':if(b.dataset.type==='attendance'||b.dataset.type==='selection'){outputType=b.dataset.type;render();document.querySelector('[data-action="setOutputType"][data-type="'+outputType+'"]')?.focus()}break;case 'install':if(installPrompt){const promptEvent=installPrompt;installPrompt=null;b.classList.add('hide');await promptEvent.prompt()}else notify('از منوی مرورگر، افزودن به صفحه اصلی را انتخاب کنید');break;
-case 'open':navigate('dorm',sid);break;case 'dorm':navigate('dorm');break;case 'editDorm':navigate('editDorm');break;case 'editDormId':navigate('editDorm',sid);break;
-case 'toggle':remember();state.selected[sid]=!state.selected[sid];mark(d);render();break;
-case 'selectAll':{const visible=d.students.filter(s=>s.name.includes(query)&&(filter==='all'||(filter==='selected'?!!state.selected[s.id]:!state.selected[s.id])));remember();visible.forEach(s=>state.selected[s.id]=true);mark(d);render();notify('همه موارد نمایش‌داده‌شده انتخاب شدند');break}
-case 'clearAll':{const visible=d.students.filter(s=>s.name.includes(query)&&(filter==='all'||(filter==='selected'?!!state.selected[s.id]:!state.selected[s.id])));remember();visible.forEach(s=>delete state.selected[s.id]);mark(d);render();notify('انتخاب موارد نمایش‌داده‌شده لغو شد');break}
-case 'confirm':state.done[d.id]=true;save();navigate('home');notify('خوابگاه تأیید شد ✓');break;
-case 'removeSelected':remember();delete state.selected[sid];{let owner=state.dorms.find(x=>x.students.some(s=>s.id===sid));if(owner)mark(owner)}render();break;
-case 'printAll':printSheet('all');break;case 'printSelected':printSheet('selected');break;case 'printDorm':printSheet('dorm');break;case 'copy':await copyText();break;case 'share':await shareResult();break;case 'shareTelegram':shareDirect('telegram');break;case 'shareWhatsApp':shareDirect('whatsapp');break;case 'shareEitaa':shareDirect('eitaa');break;case 'shareBale':await copyAndOpen('bale');break;case 'shareInstagram':await copyAndOpen('instagram');break;case 'shareSMS':shareDirect('sms');break;case 'shareEmail':shareDirect('email');break;case 'txt':download(`فهرست-${outputType==='attendance'?'حضور-و-غیاب':'انتخاب'}.txt`,numbered(),'text/plain;charset=utf-8');break;
-case 'reset':if(confirm('انتخاب‌های فعلی و تأییدها پاک شوند؟ اسامی دانش‌آموزان باقی می‌مانند.')){remember();state.selected={};state.done={};save();navigate('home');notify('نوبت جدید آغاز شد')}break;
-case 'addDorm':{let name=$('newDorm').value.trim();if(!name){notify('نام خوابگاه را وارد کنید');break}remember();state.dorms.push({id:id(),name,students:[]});save();render();notify('خوابگاه اضافه شد');break}
-case 'deleteDorm':{let x=state.dorms.find(z=>z.id===sid);if(x&&confirm(`خوابگاه «${x.name}» و دانش‌آموزان آن حذف شوند؟`)){remember();x.students.forEach(s=>delete state.selected[s.id]);delete state.done[x.id];state.dorms=state.dorms.filter(z=>z.id!==sid);save();render()}break}
-case 'editDormName':{let x=state.dorms.find(z=>z.id===sid);if(!x)break;let name=prompt('نام خوابگاه:',x.name);if(name!==null){name=name.trim();if(!name){notify('نام نمی‌تواند خالی باشد');break}remember();x.name=name;save();render();notify('نام خوابگاه ویرایش شد')}break}
-case 'rename':{let name=$('rename').value.trim();if(!name){notify('نام نمی‌تواند خالی باشد');break}remember();d.name=name;save();render();notify('نام ذخیره شد');break}
-case 'addStudent':{let names=$('newStudent').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!names.length){notify('نام دانش‌آموز را وارد کنید');break}remember();names.forEach(name=>d.students.push({id:id(),name}));mark(d);render();notify(`${names.length} دانش‌آموز اضافه شد`);break}
-case 'editStudent':{let s=d?.students.find(x=>x.id===sid);if(!s)break;let name=prompt('نام دانش‌آموز:',s.name);if(name!==null){name=name.trim();if(!name){notify('نام نمی‌تواند خالی باشد');break}remember();s.name=name;mark(d);render()}break}
-case 'deleteStudent':{let s=d.students.find(x=>x.id===sid);if(s&&confirm(`«${s.name}» حذف شود؟`)){remember();d.students=d.students.filter(x=>x.id!==sid);delete state.selected[sid];mark(d);render()}break}
-case 'backup':download('پشتیبان-خوابگاه.json',JSON.stringify({version:2,exportedAt:new Date().toISOString(),...state},null,2),'application/json;charset=utf-8');break;
-case 'import':$('importFile').click();break;
-case 'theme':prefs.dark=!prefs.dark;document.documentElement.classList.toggle('dark',prefs.dark);try{localStorage.setItem(SETTINGS,JSON.stringify(prefs))}catch{notify('تنظیم ظاهر ذخیره نشد')}break;
-}});
-$('importFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.dorms)||!data.dorms.every(d=>typeof d.name==='string'&&Array.isArray(d.students)&&d.students.every(s=>typeof s.id==='string'&&typeof s.name==='string'))||!data.selected||typeof data.selected!=='object')throw Error();if(confirm('اطلاعات فعلی با اطلاعات فایل جایگزین شود؟')){remember();state={dorms:data.dorms,selected:data.selected,done:data.done||{}};save();navigate('home');notify('اطلاعات بازیابی شد ✓')}}catch{notify('فایل پشتیبان معتبر نیست')}e.target.value=''});
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));render();</script></body></html>
+      .result-mode {
+        display: grid;
+        gap: 9px;
+        margin: 0 0 14px;
+      }
+      .result-mode-label {
+        font-size: 13px;
+      }
+      .mode-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
+      }
+      .mode-option {
+        min-height: 44px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .mode-option[aria-pressed="true"] {
+        background: var(--panel);
+        border-color: #c5c2ff;
+        color: var(--primary);
+        box-shadow: 0 2px 8px #1d2c4b0a;
+      }
+      .share-card {
+        padding: 16px;
+        margin: 0 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+      .share-card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .share-card-head strong {
+        font-size: 14px;
+      }
+      .share-card-head p {
+        margin: 4px 0 0;
+        line-height: 1.7;
+      }
+      .share-icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .share-icon svg {
+        width: 23px;
+        height: 23px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .share-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        min-height: 50px;
+        font-size: 14px;
+      }
+      .share-main svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .share-platforms,
+      .share-utilities {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .share-platforms {
+        margin-top: 10px;
+      }
+      .share-platforms .btn {
+        min-width: 78px;
+      }
+      .share-utilities {
+        padding-top: 12px;
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .output-preview {
+        margin-top: 14px;
+      }
+      .output-preview summary {
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .output-preview[open] summary {
+        margin-bottom: 8px;
+      }
+      .dark .mode-option[aria-pressed="true"] {
+        border-color: #625dd1;
+        box-shadow: none;
+      }
+      @media (max-width: 620px) {
+        .share-card {
+          padding: 13px;
+        }
+        .share-platforms .btn {
+          flex: 1;
+          min-width: 0;
+        }
+        .share-utilities > .btn,
+        .share-utilities > .share-more {
+          flex: 1;
+        }
+        .share-utilities .btn {
+          text-align: center;
+        }
+        .share-options {
+          inset-inline-end: 0;
+          inset-inline-start: auto;
+        }
+      }
+      .print-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .print-fields label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .print-dorms,
+      .print-options {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 18px 0;
+        padding: 12px;
+      }
+      .print-dorms legend,
+      .print-options legend {
+        font-weight: 700;
+        padding: 0 6px;
+      }
+      .print-dorm-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .print-dorm-choice,
+      .print-options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 35px;
+      }
+      .print-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+      .print-config input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+      }
+      @media (max-width: 620px) {
+        .print-fields,
+        .print-dorm-list {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 390px) {
+        .print-fields,
+        .print-dorm-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div class="brand">
+          <span class="logo">⌂</span>
+          <div>
+            <strong>مدیریت حضور خوابگاه</strong>
+            <div class="sub">ساده، سریع و بدون نیاز به اینترنت</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn small hide" id="installApp" data-action="install">
+            نصب برنامه</button
+          ><button
+            class="btn small"
+            data-action="theme"
+            title="تغییر حالت نمایش"
+          >
+            ◐</button
+          ><button class="btn small" data-action="settings">⚙ تنظیمات</button>
+        </div>
+      </header>
+      <main id="app"></main>
+    </div>
+    <div class="bottom hide" id="bottom">
+      <div class="bottom-inner" id="bottomContent"></div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="ناوبری اصلی">
+      <button
+        class="mobile-nav-item"
+        type="button"
+        data-action="home"
+        data-nav="home"
+        aria-label="خوابگاه‌ها"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 10 9-7 9 7" />
+          <path d="M5 9v11h14V9M9 20v-6h6v6" /></svg
+        ><span>خوابگاه‌ها</span></button
+      ><button
+        class="mobile-nav-item"
+        type="button"
+        data-action="final"
+        data-nav="final"
+        aria-label="نتیجه نهایی"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5h11v16H5V5h3Z" />
+          <path
+            d="M9 3h6v4H9zM8.5 12l1.5 1.5 3-3M8.5 17l1.5 1.5 3-3M15 12h2M15 17h2"
+          /></svg
+        ><span>نتیجه</span
+        ><span
+          id="mobileResultCount"
+          class="nav-badge hide"
+          aria-hidden="true"
+        ></span></button
+      ><button
+        class="mobile-nav-item"
+        type="button"
+        data-action="manage"
+        data-nav="manage"
+        aria-label="مدیریت اسامی"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20"
+          />
+          <circle cx="9.5" cy="7" r="4" />
+          <path
+            d="M16 4.5a4 4 0 0 1 0 7.8M18 14a4.5 4.5 0 0 1 3 4.25V20"
+          /></svg
+        ><span>مدیریت</span></button
+      ><button
+        class="mobile-nav-item"
+        type="button"
+        data-action="settings"
+        data-nav="settings"
+        aria-label="تنظیمات"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="m19.4 15 .1.1 1.1.9-1.2 2.1-1.4-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.5h-2.4l-.3-1.5a7.7 7.7 0 0 1-1.7-1l-1.4.5-1.2-2.1 1.1-.9a7.5 7.5 0 0 1 0-2l-1.1-.9 1.2-2.1 1.4.5a7.7 7.7 0 0 1 1.7-1l.3-1.5h2.4l.2 1.5a7.7 7.7 0 0 1 1.7 1l1.4-.5 1.2 2.1-1.1.9a7.5 7.5 0 0 1 0 2Z"
+            transform="translate(-1 -1)"
+          /></svg
+        ><span>تنظیمات</span>
+      </button>
+    </nav>
+    <div class="toast hide" id="toast" role="status"></div>
+    <input
+      type="file"
+      accept="application/json,.json"
+      id="importFile"
+      class="hide"
+    />
+    <script>
+      let installPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        installPrompt = e;
+        const b = document.getElementById("installApp");
+        if (b) b.classList.remove("hide");
+      });
+      window.addEventListener("appinstalled", () => {
+        installPrompt = null;
+        const b = document.getElementById("installApp");
+        if (b) b.classList.add("hide");
+      });
+      const INITIAL = [
+        {
+          id: "1",
+          name: "خوابگاه 1",
+          students: [
+            { id: "1-1", name: "علی عبد الله شادان" },
+            { id: "1-2", name: "معاذ احمدی" },
+            { id: "1-3", name: "ایوبی فر" },
+            { id: "1-4", name: "حامد مصلحی" },
+            { id: "1-5", name: "محمد برزگر" },
+            { id: "1-6", name: "ابوبکر نیکو زاده" },
+            { id: "1-7", name: "جاسم دیده بر" },
+            { id: "1-8", name: "ماجد مصلحی" },
+            { id: "1-9", name: "میثم بازافکن" },
+            { id: "1-10", name: "مسلم دو حرف" },
+          ],
+        },
+        {
+          id: "2",
+          name: "خوابگاه 2",
+          students: [
+            { id: "2-1", name: "احسان صدیقی" },
+            { id: "2-2", name: "سید حمدان حسینی" },
+            { id: "2-3", name: "سعید قصابی" },
+            { id: "2-4", name: "یونس چوبکی" },
+            { id: "2-5", name: "روان سالار" },
+            { id: "2-6", name: "بلال بازافکن" },
+            { id: "2-7", name: "سعید شهداد زهی" },
+            { id: "2-8", name: "امیر حسین یوسفی" },
+            { id: "2-9", name: "مصطفی تنگریز" },
+            { id: "2-10", name: "اسامه پناهنده" },
+            { id: "2-11", name: "هشام محمدی" },
+          ],
+        },
+        {
+          id: "3",
+          name: "خوابگاه 3",
+          students: [
+            { id: "3-1", name: "شیث همنگ پور" },
+            { id: "3-2", name: "دریافتی" },
+            { id: "3-3", name: "جاشویی" },
+            { id: "3-4", name: "روز فراخ" },
+            { id: "3-5", name: "جلفایی" },
+            { id: "3-6", name: "امیر زاده" },
+            { id: "3-7", name: "پاکنیان" },
+            { id: "3-8", name: "عرفان واحد" },
+            { id: "3-9", name: "عنایتی" },
+            { id: "3-10", name: "عبدالله لمزانی" },
+            { id: "3-11", name: "گوچی زاده" },
+          ],
+        },
+        {
+          id: "4",
+          name: "خوابگاه 4",
+          students: [
+            { id: "4-1", name: "عبد الکریم پاز" },
+            { id: "4-2", name: "عبدالرئوف بادروج" },
+            { id: "4-3", name: "آهردادی" },
+            { id: "4-4", name: "طاها عالی" },
+            { id: "4-5", name: "مبین اطهریان" },
+            { id: "4-6", name: "متین چاهنورد" },
+            { id: "4-7", name: "شفیقی" },
+            { id: "4-8", name: "حسام ملا زهی" },
+            { id: "4-9", name: "امیر محمد یوسفی" },
+            { id: "4-10", name: "محمد رضا آذرگون" },
+            { id: "4-11", name: "منعم سوختگاه" },
+            { id: "4-12", name: "بنیامین پرنون" },
+          ],
+        },
+        {
+          id: "5",
+          name: "خوابگاه 5",
+          students: [
+            { id: "5-1", name: "مبین کرم" },
+            { id: "5-2", name: "پارسا بدویی" },
+            { id: "5-3", name: "ماهر بدویی" },
+            { id: "5-4", name: "حارث پسندیده پور" },
+            { id: "5-5", name: "عبد الباسط موسوی" },
+            { id: "5-6", name: "محمد آذر گون" },
+            { id: "5-7", name: "مبین آب در دیده" },
+            { id: "5-8", name: "بنیامین هواداران" },
+            { id: "5-9", name: "یحیی خنیاگر" },
+            { id: "5-10", name: "سعدی جهان آرا" },
+            { id: "5-11", name: "محمود رزم پور" },
+          ],
+        },
+        {
+          id: "6",
+          name: "خوابگاه 6",
+          students: [
+            { id: "6-1", name: "عبدالفتاح کهن کریمی" },
+            { id: "6-2", name: "محمد سعید لنگان" },
+            { id: "6-3", name: "محمد رحیمی" },
+            { id: "6-4", name: "محمد زارعی" },
+            { id: "6-5", name: "طارق لنگان" },
+            { id: "6-6", name: "حسین بر" },
+            { id: "6-7", name: "رستخیز" },
+            { id: "6-8", name: "مصعب بهمن" },
+            { id: "6-9", name: "معین آذرگون" },
+            { id: "6-10", name: "سلمان صادقی" },
+            { id: "6-11", name: "آلبیا" },
+            { id: "6-12", name: "احمد تنگریز" },
+          ],
+        },
+        {
+          id: "7",
+          name: "خوابگاه 7",
+          students: [
+            { id: "7-1", name: "سمیع الحق" },
+            { id: "7-2", name: "مصیب ملا زهی" },
+            { id: "7-3", name: "عبدالکریم معینی" },
+            { id: "7-4", name: "چاله حب" },
+            { id: "7-5", name: "رامند" },
+            { id: "7-6", name: "بی جاده" },
+            { id: "7-7", name: "کریم بلوچی" },
+            { id: "7-8", name: "حسن خاوری" },
+            { id: "7-9", name: "انجام روز" },
+            { id: "7-10", name: "منصور تنگریز" },
+            { id: "7-11", name: "طاها محمد پور" },
+            { id: "7-12", name: "احسان ملک زاده" },
+          ],
+        },
+        {
+          id: "13",
+          name: "خوابگاه 13",
+          students: [
+            { id: "13-1", name: "رسوار" },
+            { id: "13-2", name: "نجینی" },
+            { id: "13-3", name: "مقدس" },
+            { id: "13-4", name: "هنگ نژاد" },
+            { id: "13-5", name: "رامشی" },
+            { id: "13-6", name: "مظفری" },
+            { id: "13-7", name: "تن زاده" },
+            { id: "13-8", name: "سعید کهن کریمی" },
+            { id: "13-9", name: "عبدالواحدی" },
+            { id: "13-10", name: "ایهاب روانبد" },
+            { id: "13-11", name: "خالد شهداد زهی" },
+            { id: "13-12", name: "امانی" },
+          ],
+        },
+        {
+          id: "16",
+          name: "خوابگاه 16",
+          students: [
+            { id: "16-1", name: "اکبری" },
+            { id: "16-2", name: "سعدی صحرایی" },
+            { id: "16-3", name: "بهامین" },
+            { id: "16-4", name: "سلیمی نیا" },
+            { id: "16-5", name: "بنا زاده" },
+            { id: "16-6", name: "درواع" },
+            { id: "16-7", name: "توشه گر" },
+            { id: "16-8", name: "پرپور" },
+            { id: "16-9", name: "دهبانی" },
+          ],
+        },
+      ];
+      const KEY = "dorm-app-persian-v1",
+        SETTINGS = "dorm-app-settings-v2";
+      const $ = (id) => document.getElementById(id);
+      const safe = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const clone = (x) => JSON.parse(JSON.stringify(x));
+      const fresh = () => ({ dorms: clone(INITIAL), selected: {}, done: {} });
+      let state;
+      try {
+        let v = JSON.parse(localStorage.getItem(KEY));
+        state =
+          v && Array.isArray(v.dorms) && v.selected && v.done ? v : fresh();
+      } catch {
+        state = fresh();
+      }
+      let prefs = {};
+      try {
+        prefs = JSON.parse(localStorage.getItem(SETTINGS)) || {};
+      } catch {}
+      if (prefs.dark) document.documentElement.classList.add("dark");
+      let page = "home",
+        active = null,
+        query = "",
+        filter = "all",
+        outputType = "attendance",
+        undo = null,
+        toastTimer,
+        printScope = "all";
+      const dorm = () => state.dorms.find((d) => d.id === active);
+      const all = () =>
+        state.dorms.flatMap((d) =>
+          d.students.map((s) => ({ ...s, dormId: d.id, dormName: d.name })),
+        );
+      const chosen = () => all().filter((s) => state.selected[s.id]);
+      const count = (d) =>
+        d.students.filter((s) => state.selected[s.id]).length;
+      const confirmed = () =>
+        state.dorms.filter((d) => state.done[d.id]).length;
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch {
+          notify("ذخیره نشد؛ از اطلاعات پشتیبان بگیرید");
+        }
+      }
+      function notify(msg) {
+        $("toast").textContent = msg;
+        $("toast").classList.remove("hide");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("toast").classList.add("hide"), 2700);
+      }
+      const button = (text, action, cls = "", id = "") =>
+        `<button class="btn ${cls}" data-action="${action}" ${id ? `data-id="${safe(id)}"` : ""}>${text}</button>`;
+      function navigate(to, id) {
+        page = to;
+        if (id !== undefined) active = id;
+        query = "";
+        filter = "all";
+        render();
+        scrollTo({ top: 0, behavior: "instant" });
+      }
+      function footer(html) {
+        $("bottom").classList.toggle("hide", !html);
+        $("bottomContent").innerHTML = html || "";
+      }
+      function progress(n, total) {
+        return `<div class="progress"><i style="width:${total ? (100 * n) / total : 0}%"></i></div>`;
+      }
+      function render() {
+        let out = "",
+          foot = "",
+          n = chosen().length,
+          total = all().length;
+        document.documentElement.dataset.page = page;
+        if (page === "home") {
+          out = `<div class="heading"><div><h1>خوابگاه‌ها</h1><p>برای ثبت حضور، یک خوابگاه را انتخاب کنید.</p></div>${button("فهرست نهایی ←", "final", "small")}</div><div class="stats"><div class="stat"><b>${state.dorms.length}</b><span>خوابگاه</span></div><div class="stat"><b>${total}</b><span>دانش‌آموز</span></div><div class="stat"><b>${n}</b><span>انتخاب‌شده</span></div></div><div class="panel"><div class="grouphead"><strong>پیشرفت بررسی خوابگاه‌ها</strong><span class="muted">${confirmed()} از ${state.dorms.length} تأیید شده</span></div>${progress(confirmed(), state.dorms.length)}</div><input id="search" class="search" placeholder="جستجوی خوابگاه یا نام دانش‌آموز..." value="${safe(query)}" aria-label="جستجو"><div class="grid" style="margin-top:14px">${
+            state.dorms
+              .filter((d) =>
+                (
+                  d.name +
+                  " " +
+                  d.students.map((s) => s.name).join(" ")
+                ).includes(query),
+              )
+              .map(
+                (d) =>
+                  `<button class="dormcard" data-action="open" data-id="${safe(d.id)}"><div class="cardtop"><strong>${safe(d.name)}</strong><span class="chip ${state.done[d.id] ? "ok" : ""}">${state.done[d.id] ? "✓ تأیید شده" : "در انتظار"}</span></div><p class="muted">${d.students.length} دانش‌آموز · ${count(d)} انتخاب‌شده</p>${progress(count(d), d.students.length)}</button>`,
+              )
+              .join("") || '<div class="empty">موردی یافت نشد</div>'
+          }</div>`;
+          foot =
+            button(`مشاهده فهرست نهایی (${n})`, "final", "primary") +
+            button("مدیریت اسامی", "manage");
+        } else if (page === "dorm") {
+          let d = dorm();
+          if (!d) {
+            navigate("home");
+            return;
+          }
+          let visible = d.students.filter(
+            (s) =>
+              s.name.includes(query) &&
+              (filter === "all" ||
+                (filter === "selected"
+                  ? !!state.selected[s.id]
+                  : !state.selected[s.id])),
+          );
+          out = `<div class="heading"><div><h1>${safe(d.name)}</h1><p>${count(d)} نفر از ${d.students.length} انتخاب‌شده ${state.done[d.id] ? "· تأیید شده" : ""}</p></div>${button("بازگشت", "home", "small")}</div><div class="panel">${progress(count(d), d.students.length)}<div class="toolbar">${button("ویرایش اسامی", "editDorm", "small")}${button("چاپ خوابگاه", "printDorm", "small")}</div><input id="search" class="search" placeholder="جستجوی نام دانش‌آموز..." value="${safe(query)}"><div class="toolbar"><select class="filter" id="filter"><option value="all" ${filter === "all" ? "selected" : ""}>همه دانش‌آموزان</option><option value="selected" ${filter === "selected" ? "selected" : ""}>فقط انتخاب‌شده‌ها</option><option value="unselected" ${filter === "unselected" ? "selected" : ""}>انتخاب‌نشده‌ها</option></select><span class="muted">برای انتخاب، روی نام بزنید.</span></div><div class="selection-toolbar" role="group" aria-label="انتخاب گروهی دانش‌آموزان">${button("انتخاب همه", "selectAll", "small")}${button("لغو همه", "clearAll", "small")}</div></div><div class="studentlist">${visible.map((s, i) => `<div class="student ${state.selected[s.id] ? "active" : ""}"><button class="pick" data-action="toggle" data-id="${safe(s.id)}" aria-pressed="${!!state.selected[s.id]}"><span class="check">✓</span><span class="name">${safe(s.name)}</span></button><span class="number">${d.students.indexOf(s) + 1}</span></div>`).join("") || '<div class="panel empty">دانش‌آموزی یافت نشد.</div>'}</div>`;
+          foot =
+            button("✓ ثبت و بازگشت", "confirm", "primary") +
+            button(`فهرست نهایی (${n})`, "final");
+        } else if (page === "final") {
+          let unselectedTotal = total - n;
+          const outputName =
+            outputType === "attendance" ? "حضور و غیاب" : "انتخاب";
+          const selectedPanels = state.dorms
+            .map((d) => {
+              let arr = d.students.filter((s) => state.selected[s.id]);
+              return arr.length
+                ? `<div class="panel"><div class="grouphead"><strong>${safe(d.name)}</strong><span class="chip">${arr.length} ${outputType === "attendance" ? "حاضر" : "انتخاب‌شده"}</span></div>${arr.map((s) => `<div class="listline"><span>${safe(s.name)}</span>${button("حذف", "removeSelected", "small danger", s.id)}</div>`).join("")}</div>`
+                : "";
+            })
+            .join("");
+          const unselectedPanels = state.dorms
+            .map((d) => {
+              let arr = d.students.filter((s) => !state.selected[s.id]);
+              return arr.length
+                ? `<div class="panel"><div class="grouphead"><strong>${safe(d.name)}</strong><span class="chip">${arr.length} ${outputType === "attendance" ? "غایب" : "انتخاب‌نشده"}</span></div>${arr.map((s, i) => `<div class="listline"><span>${safe(s.name)}</span><span class="tiny">${i + 1}</span></div>`).join("")}</div>`
+                : "";
+            })
+            .join("");
+          out = `<div class="heading"><div><h1>نتیجه نهایی ${outputName}</h1><p>${outputType === "attendance" ? `${n} حاضر · ${unselectedTotal} غایب · ${total} دانش‌آموز در مجموع` : `${n} دانش‌آموز انتخاب شده‌اند.`}</p></div>${button("بازگشت", "home", "small")}</div><section class="result-mode" role="group" aria-label="نوع متن خروجی"><strong class="result-mode-label">نوع خروجی</strong><div class="mode-options"><button type="button" class="mode-option" data-action="setOutputType" data-type="attendance" aria-pressed="${outputType === "attendance"}">حضور و غیاب</button><button type="button" class="mode-option" data-action="setOutputType" data-type="selection" aria-pressed="${outputType === "selection"}">انتخاب</button></div><p class="muted mode-description" aria-live="polite">${outputType === "attendance" ? "همه دانش‌آموزان همراه با وضعیت حاضر و غایب در خروجی می‌آیند." : "فقط دانش‌آموزان انتخاب‌شده در خروجی می‌آیند."}</p></section><section class="share-card" aria-label="اشتراک‌گذاری و دریافت خروجی"><div class="share-card-head"><span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><div><strong>ارسال خروجی ${outputName}</strong><p class="muted">متن را با برنامه‌های گوشی یا پیام‌رسان‌ها به‌اشتراک بگذارید.</p></div></div><button type="button" class="btn primary share-main" data-action="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg><span>اشتراک‌گذاری در برنامه‌ها</span></button><div class="share-platforms" role="group" aria-label="ارسال مستقیم">${button("تلگرام", "shareTelegram", "small")}${button("واتساپ", "shareWhatsApp", "small")}${button("ایتا", "shareEitaa", "small")}</div><div class="share-utilities">${button("کپی متن", "copy", "small")}${button("دریافت TXT", "txt", "small")}${button("آماده‌سازی فایل چاپی", "printSelected", "small")}<details class="share-more"><summary class="btn small">بیشتر</summary><div class="share-options">${button("بله · کپی و بازکردن", "shareBale", "small")}${button("اینستاگرام · کپی و بازکردن", "shareInstagram", "small")}${button("پیامک", "shareSMS", "small")}${button("ایمیل", "shareEmail", "small")}</div></details>${button("لغو انتخاب‌ها", "reset", "danger small")}</div><details class="output-preview"><summary>پیش‌نمایش متن ${outputName}</summary><pre class="preview" id="preview">${safe(numbered())}</pre></details></section><h2 class="sectiontitle">${outputType === "attendance" ? "حاضر" : "انتخاب‌شده‌ها"} (${n})</h2>${selectedPanels || '<div class="panel empty">هنوز دانش‌آموزی انتخاب نشده است.</div>'}<h2 class="sectiontitle">${outputType === "attendance" ? "غایب" : "انتخاب‌نشده‌ها"} (${unselectedTotal})</h2>${unselectedPanels || '<div class="panel empty">همه دانش‌آموزان انتخاب شده‌اند.</div>'}`;
+          foot =
+            button(`کپی ${outputName}`, "copy", "primary") +
+            button("خوابگاه‌ها", "home");
+        } else if (page === "manage") {
+          out = `<div class="heading"><div><h1>مدیریت خوابگاه‌ها</h1><p>نام خوابگاه‌ها و دانش‌آموزان را ویرایش کنید.</p></div>${button("بازگشت", "home", "small")}</div><div class="panel"><strong>افزودن خوابگاه</strong><div class="formrow" style="margin-top:12px"><input class="search" id="newDorm" placeholder="نام خوابگاه جدید">${button("افزودن", "addDorm", "primary")}</div><div class="toolbar">${button("آماده‌سازی فرم چاپی", "printAll", "primary")}</div><p class="print-note">فرم چاپی شامل هفت ستون خالی برای ثبت حضور و غیاب است.</p></div><div class="panel management">${state.dorms.map((d) => `<div class="manageitem"><div><strong>${safe(d.name)}</strong><div class="muted">${d.students.length} دانش‌آموز</div></div><div class="actions">${button("ویرایش نام", "editDormName", "small", d.id)}${button("دانش‌آموزان", "editDormId", "small", d.id)}${button("حذف", "deleteDorm", "small danger", d.id)}</div></div>`).join("")}</div>`;
+        } else if (page === "editDorm") {
+          let d = dorm();
+          if (!d) {
+            navigate("manage");
+            return;
+          }
+          out = `<div class="heading"><div><h1>ویرایش ${safe(d.name)}</h1><p>تغییرات به‌صورت خودکار ذخیره می‌شوند.</p></div>${button("بازگشت", "dorm", "small")}</div><div class="panel"><strong>نام خوابگاه</strong><div class="formrow" style="margin-top:12px"><input class="search" id="rename" value="${safe(d.name)}">${button("ذخیره", "rename", "primary")}</div><hr class="divider"><strong>افزودن دانش‌آموز</strong><div class="formrow" style="margin-top:12px"><textarea class="search" id="newStudent" rows="2" placeholder="نام و نام خانوادگی؛ برای افزودن چند نفر، هر نام را در یک خط بنویسید"></textarea>${button("افزودن", "addStudent", "primary")}</div><p class="tiny">می‌توانید چند نام را در چند خط وارد کنید.</p></div><div class="panel management">${d.students.map((s, i) => `<div class="manageitem"><div><span class="muted">${i + 1}. </span>${safe(s.name)}</div><div class="actions">${button("ویرایش", "editStudent", "small", s.id)}${button("حذف", "deleteStudent", "small danger", s.id)}</div></div>`).join("") || '<div class="empty">هنوز دانش‌آموزی وجود ندارد.</div>'}</div>`;
+        } else if (page === "print") {
+          const checked = state.dorms
+            .map(
+              (d) =>
+                `<label class="print-dorm-choice"><input type="checkbox" name="printDorm" value="${safe(d.id)}" ${active === null || printScope !== "dorm" || d.id === active ? "checked" : ""}><span>${safe(d.name)}</span></label>`,
+            )
+            .join("");
+          out = `<div class="heading"><div><h1>آماده‌سازی فایل چاپی</h1><p>چیدمان دو ستونی مانند نمونه، با متن دلخواه شما.</p></div>${button("بازگشت", "home", "small")}</div><div class="panel print-config"><div class="print-fields"><label>کاربرد فرم<select id="printPurpose" class="search"><option value="attendance" ${outputType === "attendance" ? "selected" : ""}>حضور و غیاب</option><option value="selection" ${outputType === "selection" ? "selected" : ""}>فهرست انتخاب</option><option value="custom">سفارشی</option></select></label><label>عنوان روی برگه<input id="printTitle" class="search" value="${outputType === "attendance" ? "لیست حضور و غیاب خوابگاه" : "فهرست انتخاب دانش‌آموزان"}" maxlength="100"></label><label>نام‌های داخل فرم<select id="printScope" class="search"><option value="all" ${printScope === "all" ? "selected" : ""}>همه دانش‌آموزان</option><option value="selected" ${printScope === "selected" ? "selected" : ""}>فقط انتخاب‌شده‌ها</option><option value="unselected" ${printScope === "unselected" ? "selected" : ""}>فقط انتخاب‌نشده‌ها</option></select></label><label>تاریخ یا نوبت<input id="printDate" class="search" placeholder="مثلاً ۱۴۰۵/۱۰/۱۰"></label><label>نام مسئول<input id="printOwner" class="search" placeholder="اختیاری"></label><label>یادداشت کوتاه<input id="printNote" class="search" placeholder="اختیاری" maxlength="160"></label></div><fieldset class="print-dorms"><legend>خوابگاه‌های داخل فایل</legend><div class="print-dorm-list">${checked}</div><div class="toolbar">${button("انتخاب همه", "selectPrintDorms", "small")}${button("لغو همه", "clearPrintDorms", "small")}</div></fieldset><fieldset class="print-options"><legend>متن‌های قابل نمایش</legend><label><input id="printShowTitle" type="checkbox" checked> عنوان فرم</label><label><input id="printShowDate" type="checkbox" checked> تاریخ یا نوبت</label><label><input id="printShowOwner" type="checkbox" checked> نام مسئول</label><label><input id="printShowCount" type="checkbox"> تعداد دانش‌آموزان</label><label><input id="printShowNote" type="checkbox" checked> یادداشت</label></fieldset><p class="print-note">هفت خانه خالی برای علامت‌گذاری کنار هر نام چاپ می‌شود. در پنجره چاپ، می‌توانید «ذخیره به‌صورت PDF» را انتخاب کنید.</p>${button("پیش‌نمایش و چاپ", "generatePrint", "primary")}</div>`;
+        } else if (page === "settings") {
+          out = `<div class="heading"><div><h1>تنظیمات و پشتیبان</h1><p>مدیریت اطلاعات و ظاهر برنامه</p></div>${button("بازگشت", "home", "small")}</div><div class="panel"><strong>پشتیبان‌گیری</strong><p class="muted">برای انتقال اطلاعات به گوشی یا مرورگر دیگر، فایل پشتیبان بگیرید.</p><div class="toolbar">${button("دریافت فایل JSON", "backup", "primary")}${button("بازیابی از JSON", "import")}</div></div><div class="panel"><strong>شروع نوبت جدید</strong><p class="muted">انتخاب‌ها و تأییدها پاک می‌شوند اما اسامی دانش‌آموزان باقی می‌مانند.</p>${button("شروع انتخاب جدید", "reset", "danger")}</div><div class="panel"><strong>نمایش</strong><p class="muted">حالت روشن یا تیره</p>${button("تغییر حالت نمایش", "theme")}</div><div class="panel"><strong>چاپ فرم حضور و غیاب</strong><p class="muted">مانند فایل نمونه: دو ستون خوابگاه، شماره و نام دانش‌آموز و هفت خانه خالی.</p><div class="toolbar">${button("آماده‌سازی فرم چاپی", "printAll", "primary")}</div></div><div class="panel"><strong>درباره داده‌ها</strong><p class="muted">اطلاعات فقط در همین مرورگر ذخیره می‌شوند. برای جلوگیری از حذف اتفاقی اطلاعات، مرتب پشتیبان بگیرید.</p></div>`;
+        }
+        $("app").innerHTML = out;
+        footer(foot);
+        const currentNav =
+          page === "final"
+            ? "final"
+            : page === "manage" || page === "editDorm"
+              ? "manage"
+              : page === "settings"
+                ? "settings"
+                : "home";
+        $("mobileNav")
+          .querySelectorAll("[data-nav]")
+          .forEach((item) => {
+            if (item.dataset.nav === currentNav)
+              item.setAttribute("aria-current", "page");
+            else item.removeAttribute("aria-current");
+          });
+        const badge = $("mobileResultCount");
+        badge.textContent = n;
+        badge.classList.toggle("hide", !n);
+      }
+      function mark(d) {
+        state.done[d.id] = false;
+        save();
+      }
+      function numbered() {
+        const totalStudents = all().length,
+          selectedCount = chosen().length,
+          unselectedCount = totalStudents - selectedCount;
+        const groups = (isSelected) =>
+          state.dorms
+            .map((d) => {
+              const names = d.students.filter(
+                (s) => !!state.selected[s.id] === isSelected,
+              );
+              const label =
+                outputType === "attendance"
+                  ? isSelected
+                    ? "حاضر"
+                    : "غایب"
+                  : isSelected
+                    ? "انتخاب‌شده"
+                    : "انتخاب‌نشده";
+              return names.length
+                ? `${d.name} — ${label} (${names.length} نفر)\n${names.map((s, i) => `${i + 1}. ${s.name}`).join("\n")}`
+                : null;
+            })
+            .filter(Boolean)
+            .join("\n\n");
+        const selectedGroups = groups(true),
+          unselectedGroups = outputType === "attendance" ? groups(false) : "";
+        if (outputType === "selection")
+          return (
+            `فهرست انتخاب دانش‌آموزان\nتعداد انتخاب‌شده: ${selectedCount} نفر` +
+            (selectedGroups
+              ? `\n\n${selectedGroups}`
+              : "\n\nهنوز دانش‌آموزی انتخاب نشده است.")
+          );
+        return (
+          `فهرست حضور و غیاب خوابگاه\nکل دانش‌آموزان: ${totalStudents}\nحاضر: ${selectedCount}\nغایب: ${unselectedCount}` +
+          (selectedGroups ? `\n\n${selectedGroups}` : "") +
+          (unselectedGroups ? `\n\n${unselectedGroups}` : "")
+        );
+      }
+      function download(filename, data, mime) {
+        let url = URL.createObjectURL(new Blob([data], { type: mime })),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      async function copyText() {
+        let value = numbered();
+        if (!value) {
+          notify("ابتدا نام‌ها را انتخاب کنید");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(value);
+          notify("نتیجه کامل کپی شد ✓");
+        } catch {
+          let t = document.createElement("textarea");
+          t.value = value;
+          document.body.appendChild(t);
+          t.select();
+          try {
+            if (!document.execCommand("copy")) throw Error();
+            notify("نتیجه کامل کپی شد ✓");
+          } catch {
+            prompt("متن را انتخاب و کپی کنید:", value);
+          }
+          t.remove();
+        }
+      }
+      async function shareResult() {
+        const value = numbered();
+        if (!all().length) {
+          notify("فهرستی برای اشتراک‌گذاری وجود ندارد");
+          return;
+        }
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: `فهرست ${outputType === "attendance" ? "حضور و غیاب" : "انتخاب"} خوابگاه`,
+              text: value,
+            });
+            return;
+          }
+          await copyText();
+        } catch (e) {
+          if (e.name !== "AbortError") notify("اشتراک‌گذاری انجام نشد");
+        }
+      }
+      function shareDirect(platform) {
+        const value = numbered();
+        if (!all().length) {
+          notify("فهرستی برای اشتراک‌گذاری وجود ندارد");
+          return;
+        }
+        const text = encodeURIComponent(value);
+        const urls = {
+          telegram: `https://t.me/share/url?text=${text}`,
+          whatsapp: `https://wa.me/?text=${text}`,
+          eitaa: `https://eitaa.com/share/url?url=${encodeURIComponent(location.href)}&text=${text}`,
+          sms: `sms:?body=${text}`,
+          email: `mailto:?subject=${encodeURIComponent(`فهرست ${outputType === "attendance" ? "حضور و غیاب" : "انتخاب"} خوابگاه`)}&body=${text}`,
+        };
+        const url = urls[platform];
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+      }
+      async function copyAndOpen(platform) {
+        const value = numbered();
+        if (!all().length) {
+          notify("فهرستی برای اشتراک‌گذاری وجود ندارد");
+          return;
+        }
+        const urls = {
+          bale: "https://ble.ir",
+          instagram: "https://www.instagram.com/",
+        };
+        const url = urls[platform];
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+        try {
+          await navigator.clipboard.writeText(value);
+          notify(
+            platform === "instagram"
+              ? "فهرست کپی شد؛ در اینستاگرام جای‌گذاری کنید"
+              : "فهرست کپی شد؛ در بله جای‌گذاری کنید",
+          );
+        } catch {
+          await copyText();
+        }
+      }
+      function printSheet(mode) {
+        printScope = mode === "selected" ? "selected" : "all";
+        if (mode === "dorm") printScope = "all";
+        page = "print";
+        if (mode !== "dorm") active = null;
+        render();
+        scrollTo({ top: 0, behavior: "instant" });
+      }
+      function generatePrint() {
+        const ids = new Set(
+          [...document.querySelectorAll('input[name="printDorm"]:checked')].map(
+            (x) => x.value,
+          ),
+        );
+        if (!ids.size) {
+          notify("دست‌کم یک خوابگاه را انتخاب کنید");
+          return;
+        }
+        const scope = $("printScope").value;
+        printScope = scope;
+        const dorms = state.dorms
+          .filter((d) => ids.has(d.id))
+          .map((d) => ({
+            ...d,
+            students: d.students.filter(
+              (s) =>
+                scope === "all" ||
+                (scope === "selected"
+                  ? !!state.selected[s.id]
+                  : !state.selected[s.id]),
+            ),
+          }))
+          .filter((d) => d.students.length);
+        if (!dorms.length) {
+          notify("در این محدوده دانش‌آموزی برای چاپ وجود ندارد");
+          return;
+        }
+        const title = $("printTitle").value.trim(),
+          date = $("printDate").value.trim(),
+          owner = $("printOwner").value.trim(),
+          note = $("printNote").value.trim();
+        const show = (id) => $(id).checked,
+          esc = safe;
+        const meta = [
+          show("printShowDate")
+            ? `<span>تاریخ / نوبت: ${date ? esc(date) : "........................"}</span>`
+            : "",
+          show("printShowCount")
+            ? `<span>تعداد: ${dorms.reduce((n, d) => n + d.students.length, 0)} نفر</span>`
+            : "",
+          show("printShowOwner")
+            ? `<span>مسئول: ${owner ? esc(owner) : "........................"}</span>`
+            : "",
+        ]
+          .filter(Boolean)
+          .join("");
+        const groups = dorms.map((d, index) => {
+          const rows = Math.max(12, d.students.length);
+          return `<section class="dorm ${index % 2 ? "gray" : "blue"}"><table><thead><tr><th class="dormtitle" colspan="9">${esc(d.name)}</th></tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><td class="num">${i + 1}</td><td class="person">${d.students[i] ? esc(d.students[i].name) : "&nbsp;"}</td>${'<td class="tick"></td>'.repeat(7)}</tr>`).join("")}</tbody></table></section>`;
+        });
+        const pages = [];
+        for (let i = 0; i < groups.length; i += 6) {
+          const block = groups.slice(i, i + 6);
+          pages.push(
+            `<div class="sheet"><div class="sheethead">${show("printShowTitle") && title ? `<h1>${esc(title)}</h1>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}</div><div class="sheetcolumns"><div class="column">${block.slice(0, 3).join("")}</div><div class="column">${block.slice(3, 6).join("")}</div></div>${show("printShowNote") && note ? `<p class="note">${esc(note)}</p>` : ""}</div>`,
+          );
+        }
+        const fontUrl = new URL(
+          "assets/fonts/vazirmatn-variable.woff2",
+          location.href,
+        ).href;
+        const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>${esc(title || "فرم خوابگاه")}</title><style>@font-face{font-family:Vazirmatn;src:url("${fontUrl}") format("woff2")}@page{size:letter portrait;margin:9mm}*{box-sizing:border-box}body{margin:0;color:#111;font:10px Vazirmatn,Tahoma,Arial,sans-serif}.sheet{break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheethead{min-height:8mm}h1{text-align:center;font-size:13px;margin:0 0 2mm}.meta{display:flex;justify-content:space-between;gap:4mm;font-size:9px;margin-bottom:2mm}.sheetcolumns{display:grid;grid-template-columns:1fr 1fr;gap:0;direction:rtl;align-items:start}.column{min-width:0}.dorm{break-inside:avoid;page-break-inside:avoid}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:10px;line-height:1.25}th,td{border:1px solid #222;text-align:center;padding:0 2px;height:5mm}.dormtitle{height:6mm;font-weight:700;font-size:11px}.blue .dormtitle{background:#95b3df}.gray .dormtitle{background:#b5b1b1}.num{width:7%;font-weight:700}.person{width:38%;font-weight:600;overflow-wrap:anywhere}.tick{width:7.85%}.note{font-size:9px;margin:3mm 0 0;white-space:pre-wrap}@media screen{body{background:#e5e7eb;padding:18px}.sheet{width:216mm;min-height:279mm;margin:0 auto 18px;padding:9mm;background:white;box-shadow:0 4px 18px #0002}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{padding:0}}</style></head><body>${pages.join("")}</body></html>`;
+        const w = window.open("", "_blank");
+        if (!w) {
+          notify("پنجره چاپ مسدود شده است؛ اجازه باز شدن پنجره‌ها را بدهید");
+          return;
+        }
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        w.focus();
+        w.onload = () => setTimeout(() => w.print(), 250);
+      }
+      function remember() {
+        undo = clone(state);
+      }
+      function id() {
+        return (
+          "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9)
+        );
+      }
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "search") {
+          query = e.target.value;
+          let pos = e.target.selectionStart;
+          render();
+          let el = $("search");
+          el.focus();
+          el.setSelectionRange(pos, pos);
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "filter") {
+          filter = e.target.value;
+          render();
+        }
+        if (e.target.id === "printPurpose") {
+          const title = $("printTitle");
+          if (e.target.value === "attendance")
+            title.value = "لیست حضور و غیاب خوابگاه";
+          if (e.target.value === "selection")
+            title.value = "فهرست انتخاب دانش‌آموزان";
+        }
+      });
+      document.addEventListener("click", async (e) => {
+        let b = e.target.closest("[data-action]");
+        if (!b) return;
+        let action = b.dataset.action,
+          sid = b.dataset.id,
+          d = dorm();
+        const shareDetails = b.closest(".share-more");
+        if (shareDetails) shareDetails.open = false;
+        switch (action) {
+          case "home":
+          case "final":
+          case "manage":
+          case "settings":
+            navigate(action);
+            break;
+          case "setOutputType":
+            if (
+              b.dataset.type === "attendance" ||
+              b.dataset.type === "selection"
+            ) {
+              outputType = b.dataset.type;
+              render();
+              document
+                .querySelector(
+                  '[data-action="setOutputType"][data-type="' +
+                    outputType +
+                    '"]',
+                )
+                ?.focus();
+            }
+            break;
+          case "install":
+            if (installPrompt) {
+              const promptEvent = installPrompt;
+              installPrompt = null;
+              b.classList.add("hide");
+              await promptEvent.prompt();
+            } else notify("از منوی مرورگر، افزودن به صفحه اصلی را انتخاب کنید");
+            break;
+          case "open":
+            navigate("dorm", sid);
+            break;
+          case "dorm":
+            navigate("dorm");
+            break;
+          case "editDorm":
+            navigate("editDorm");
+            break;
+          case "editDormId":
+            navigate("editDorm", sid);
+            break;
+          case "toggle":
+            remember();
+            state.selected[sid] = !state.selected[sid];
+            mark(d);
+            render();
+            break;
+          case "selectAll": {
+            const visible = d.students.filter(
+              (s) =>
+                s.name.includes(query) &&
+                (filter === "all" ||
+                  (filter === "selected"
+                    ? !!state.selected[s.id]
+                    : !state.selected[s.id])),
+            );
+            remember();
+            visible.forEach((s) => (state.selected[s.id] = true));
+            mark(d);
+            render();
+            notify("همه موارد نمایش‌داده‌شده انتخاب شدند");
+            break;
+          }
+          case "clearAll": {
+            const visible = d.students.filter(
+              (s) =>
+                s.name.includes(query) &&
+                (filter === "all" ||
+                  (filter === "selected"
+                    ? !!state.selected[s.id]
+                    : !state.selected[s.id])),
+            );
+            remember();
+            visible.forEach((s) => delete state.selected[s.id]);
+            mark(d);
+            render();
+            notify("انتخاب موارد نمایش‌داده‌شده لغو شد");
+            break;
+          }
+          case "confirm":
+            state.done[d.id] = true;
+            save();
+            navigate("home");
+            notify("خوابگاه تأیید شد ✓");
+            break;
+          case "removeSelected":
+            remember();
+            delete state.selected[sid];
+            {
+              let owner = state.dorms.find((x) =>
+                x.students.some((s) => s.id === sid),
+              );
+              if (owner) mark(owner);
+            }
+            render();
+            break;
+          case "printAll":
+            printSheet("all");
+            break;
+          case "printSelected":
+            printSheet("selected");
+            break;
+          case "printDorm":
+            printSheet("dorm");
+            break;
+          case "generatePrint":
+            generatePrint();
+            break;
+          case "selectPrintDorms":
+            document
+              .querySelectorAll('input[name="printDorm"]')
+              .forEach((x) => (x.checked = true));
+            break;
+          case "clearPrintDorms":
+            document
+              .querySelectorAll('input[name="printDorm"]')
+              .forEach((x) => (x.checked = false));
+            break;
+          case "copy":
+            await copyText();
+            break;
+          case "share":
+            await shareResult();
+            break;
+          case "shareTelegram":
+            shareDirect("telegram");
+            break;
+          case "shareWhatsApp":
+            shareDirect("whatsapp");
+            break;
+          case "shareEitaa":
+            shareDirect("eitaa");
+            break;
+          case "shareBale":
+            await copyAndOpen("bale");
+            break;
+          case "shareInstagram":
+            await copyAndOpen("instagram");
+            break;
+          case "shareSMS":
+            shareDirect("sms");
+            break;
+          case "shareEmail":
+            shareDirect("email");
+            break;
+          case "txt":
+            download(
+              `فهرست-${outputType === "attendance" ? "حضور-و-غیاب" : "انتخاب"}.txt`,
+              numbered(),
+              "text/plain;charset=utf-8",
+            );
+            break;
+          case "reset":
+            if (
+              confirm(
+                "انتخاب‌های فعلی و تأییدها پاک شوند؟ اسامی دانش‌آموزان باقی می‌مانند.",
+              )
+            ) {
+              remember();
+              state.selected = {};
+              state.done = {};
+              save();
+              navigate("home");
+              notify("نوبت جدید آغاز شد");
+            }
+            break;
+          case "addDorm": {
+            let name = $("newDorm").value.trim();
+            if (!name) {
+              notify("نام خوابگاه را وارد کنید");
+              break;
+            }
+            remember();
+            state.dorms.push({ id: id(), name, students: [] });
+            save();
+            render();
+            notify("خوابگاه اضافه شد");
+            break;
+          }
+          case "deleteDorm": {
+            let x = state.dorms.find((z) => z.id === sid);
+            if (
+              x &&
+              confirm(`خوابگاه «${x.name}» و دانش‌آموزان آن حذف شوند؟`)
+            ) {
+              remember();
+              x.students.forEach((s) => delete state.selected[s.id]);
+              delete state.done[x.id];
+              state.dorms = state.dorms.filter((z) => z.id !== sid);
+              save();
+              render();
+            }
+            break;
+          }
+          case "editDormName": {
+            let x = state.dorms.find((z) => z.id === sid);
+            if (!x) break;
+            let name = prompt("نام خوابگاه:", x.name);
+            if (name !== null) {
+              name = name.trim();
+              if (!name) {
+                notify("نام نمی‌تواند خالی باشد");
+                break;
+              }
+              remember();
+              x.name = name;
+              save();
+              render();
+              notify("نام خوابگاه ویرایش شد");
+            }
+            break;
+          }
+          case "rename": {
+            let name = $("rename").value.trim();
+            if (!name) {
+              notify("نام نمی‌تواند خالی باشد");
+              break;
+            }
+            remember();
+            d.name = name;
+            save();
+            render();
+            notify("نام ذخیره شد");
+            break;
+          }
+          case "addStudent": {
+            let names = $("newStudent")
+              .value.split("\n")
+              .map((x) => x.trim())
+              .filter(Boolean);
+            if (!names.length) {
+              notify("نام دانش‌آموز را وارد کنید");
+              break;
+            }
+            remember();
+            names.forEach((name) => d.students.push({ id: id(), name }));
+            mark(d);
+            render();
+            notify(`${names.length} دانش‌آموز اضافه شد`);
+            break;
+          }
+          case "editStudent": {
+            let s = d?.students.find((x) => x.id === sid);
+            if (!s) break;
+            let name = prompt("نام دانش‌آموز:", s.name);
+            if (name !== null) {
+              name = name.trim();
+              if (!name) {
+                notify("نام نمی‌تواند خالی باشد");
+                break;
+              }
+              remember();
+              s.name = name;
+              mark(d);
+              render();
+            }
+            break;
+          }
+          case "deleteStudent": {
+            let s = d.students.find((x) => x.id === sid);
+            if (s && confirm(`«${s.name}» حذف شود؟`)) {
+              remember();
+              d.students = d.students.filter((x) => x.id !== sid);
+              delete state.selected[sid];
+              mark(d);
+              render();
+            }
+            break;
+          }
+          case "backup":
+            download(
+              "پشتیبان-خوابگاه.json",
+              JSON.stringify(
+                { version: 2, exportedAt: new Date().toISOString(), ...state },
+                null,
+                2,
+              ),
+              "application/json;charset=utf-8",
+            );
+            break;
+          case "import":
+            $("importFile").click();
+            break;
+          case "theme":
+            prefs.dark = !prefs.dark;
+            document.documentElement.classList.toggle("dark", prefs.dark);
+            try {
+              localStorage.setItem(SETTINGS, JSON.stringify(prefs));
+            } catch {
+              notify("تنظیم ظاهر ذخیره نشد");
+            }
+            break;
+        }
+      });
+      $("importFile").addEventListener("change", async (e) => {
+        let file = e.target.files[0];
+        if (!file) return;
+        try {
+          let data = JSON.parse(await file.text());
+          if (
+            !Array.isArray(data.dorms) ||
+            !data.dorms.every(
+              (d) =>
+                typeof d.name === "string" &&
+                Array.isArray(d.students) &&
+                d.students.every(
+                  (s) => typeof s.id === "string" && typeof s.name === "string",
+                ),
+            ) ||
+            !data.selected ||
+            typeof data.selected !== "object"
+          )
+            throw Error();
+          if (confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟")) {
+            remember();
+            state = {
+              dorms: data.dorms,
+              selected: data.selected,
+              done: data.done || {},
+            };
+            save();
+            navigate("home");
+            notify("اطلاعات بازیابی شد ✓");
+          }
+        } catch {
+          notify("فایل پشتیبان معتبر نیست");
+        }
+        e.target.value = "";
+      });
+      if (navigator.storage && navigator.storage.persist)
+        navigator.storage.persist().catch(() => {});
+      if ("serviceWorker" in navigator && location.protocol !== "file:")
+        window.addEventListener("load", () =>
+          navigator.serviceWorker
+            .register("/service-worker.js")
+            .catch(() => {}),
+        );
+      render();
+    </script>
+  </body>
+</html>
